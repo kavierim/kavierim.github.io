@@ -314,13 +314,35 @@
       color: var(--rule-strong);
     }
 
-    .podcasts {
+    .podcast-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem 1.75rem;
-      padding: 0.95rem 0;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      padding: 0.85rem 0;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
+    }
+
+    .podcast-art {
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+
+    .podcast-art:hover {
+      opacity: 0.86;
+    }
+
+    .podcast-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .podcasts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
     }
 
     .podcasts:empty {
@@ -677,6 +699,15 @@
         gap: 1.5rem;
       }
 
+      .podcast-row {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .podcast-art {
+        max-width: 220px;
+      }
+
       .podcasts {
         grid-template-columns: 1fr;
       }
@@ -850,7 +881,12 @@
           <h2><a href="https://kavierim.github.io/ai-podcast/">AI podcast (FI)</a></h2>
           <a class="podcast-all" href="https://kavierim.github.io/ai-podcast/">All episodes</a>
         </div>
-        <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
+        <div class="podcast-row">
+          <a class="podcast-art" href="https://kavierim.github.io/ai-podcast/" title="AI-podcast (FI) — Nordic ink &amp; watercolor host illustration">
+            <img src="assets/podcast-host.png" width="540" height="360" loading="lazy" alt="Nordic ink and watercolor illustration of the Finnish AI podcast host at a microphone">
+          </a>
+          <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
+        </div>
       </section>
 
       <section id="projects">
