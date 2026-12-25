@@ -305,6 +305,16 @@
       margin: 0;
     }
 
+    .podcast-head-row h2 a {
+      border-bottom: 1px solid transparent;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .podcast-head-row h2 a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
     .podcast-all {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -721,7 +731,7 @@
 
       <section id="podcast" class="podcast-strip">
         <div class="podcast-head-row">
-          <h2>Latest AI podcast (FI)</h2>
+          <h2><a href="https://kavierim.github.io/ai-podcast/">AI podcast (FI)</a></h2>
           <a class="podcast-all" href="https://kavierim.github.io/ai-podcast/">All episodes</a>
         </div>
         <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
