@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Kari Vierimaa">
@@ -194,11 +194,11 @@
     h2 {
       margin: 0 0 1rem;
       font-family: var(--mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink);
     }
 
     /* Projects index */
@@ -334,8 +334,10 @@
     }
 
     .fig-title {
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
+      color: var(--ink);
     }
 
     .fig-controls {
@@ -651,18 +653,31 @@
         </div>
         <div id="fig-plate" class="fig-plate">
           <div class="soc-top">
-            <svg id="soc-svg" class="soc-svg" viewBox="0 0 420 50" role="img" aria-label="Simplified SoC block diagram: Core, NoC, and Accelerator">
-              <!-- Bus wires -->
-              <g id="bus-wires" fill="none" stroke="rgba(23,27,30,0.32)" stroke-width="1.1">
-                <path id="w-core-noc" d="M 102 25 H 168"/>
-                <path id="w-noc-acc" d="M 252 25 H 318"/>
+            <svg id="soc-svg" class="soc-svg" viewBox="0 0 420 50" role="img" aria-label="Simplified SoC block diagram: Core, NoC, and Accelerator with forward REQ and return RSP channels">
+              <defs>
+                <marker id="arr-req" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                  <path d="M 0 0.6 L 5.5 3 L 0 5.4 z" fill="#1e4b52"/>
+                </marker>
+                <marker id="arr-rsp" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                  <path d="M 0 0.6 L 5.5 3 L 0 5.4 z" fill="#9b522c"/>
+                </marker>
+              </defs>
+              <!-- Forward channel: REQ (Core -> NoC -> Accelerator) -->
+              <g fill="none" stroke="rgba(30,75,82,0.58)" stroke-width="1.15" marker-end="url(#arr-req)">
+                <path d="M 102 18 H 166"/>
+                <path d="M 252 18 H 316"/>
               </g>
-              <!-- Subtle directional rails -->
-              <g fill="none" stroke="rgba(30,75,82,0.16)" stroke-width="0.7" stroke-dasharray="2,3">
-                <path d="M 102 19 H 168"/>
-                <path d="M 252 19 H 318"/>
-                <path d="M 102 31 H 168"/>
-                <path d="M 252 31 H 318"/>
+              <!-- Return channel: RSP (Accelerator -> NoC -> Core) -->
+              <g fill="none" stroke="rgba(155,82,44,0.58)" stroke-width="1.15" marker-end="url(#arr-rsp)">
+                <path d="M 318 32 H 254"/>
+                <path d="M 168 32 H 104"/>
+              </g>
+              <!-- Channel micro-labels -->
+              <g font-family="IBM Plex Mono, monospace" font-size="6.8" text-anchor="middle" font-weight="500">
+                <text x="135" y="13" fill="#1e4b52">REQ</text>
+                <text x="285" y="13" fill="#1e4b52">REQ</text>
+                <text x="135" y="42" fill="#9b522c">RSP</text>
+                <text x="285" y="42" fill="#9b522c">RSP</text>
               </g>
               <!-- Packet layer -->
               <g id="pkt-layer"></g>
@@ -1178,8 +1193,8 @@
         pushCap(sim.noc.util, nUtil, UTIL_LEN);
 
         if (spawnVisual && (req || rsp)) {
-          const dir = req && !rsp ? 1 : (!req && rsp ? -1 : (Math.random() < 0.58 ? 1 : -1));
-          spawnPacket(dir, bursting || congested ? 'wr' : 'rd');
+          if (req) spawnPacket(1, 'rd');
+          if (rsp) spawnPacket(-1, 'wr');
         }
 
         updateReadout();
@@ -1416,7 +1431,7 @@
               continue;
             }
           }
-          const y = p.dir > 0 ? 19 : 31;
+          const y = p.dir > 0 ? 18 : 32;
           const x = p.dir > 0
             ? (p.stage === 0 ? 102 + p.t * 66 : 252 + p.t * 66)
             : (p.stage === 0 ? 318 - p.t * 66 : 168 - p.t * 66);
