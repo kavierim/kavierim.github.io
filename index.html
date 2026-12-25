@@ -431,7 +431,7 @@
     .soc-svg {
       width: 100%;
       height: auto;
-      max-height: 52px;
+      max-height: 78px;
       display: block;
       overflow: visible;
     }
@@ -453,7 +453,7 @@
 
     #util-canvas {
       width: 100%;
-      height: 44px;
+      height: 58px;
       display: block;
     }
 
@@ -693,49 +693,61 @@
         </div>
         <div id="fig-plate" class="fig-plate">
           <div class="soc-top">
-            <svg id="soc-svg" class="soc-svg" viewBox="0 0 420 50" role="img" aria-label="Simplified SoC block diagram: Core, NoC, and Accelerator with forward REQ and return RSP channels">
+            <svg id="soc-svg" class="soc-svg" viewBox="0 0 420 76" role="img" aria-label="Simplified SoC block diagram: Core, NoC, Accelerator, and shared Memory beneath the NoC with REQ, RSP, MEM, and DAT channels">
               <defs>
-                <marker id="arr-req" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <marker id="arr-req" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto">
                   <path d="M 0 0.6 L 5.5 3 L 0 5.4 z" fill="#1e4b52"/>
                 </marker>
-                <marker id="arr-rsp" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
+                <marker id="arr-rsp" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto">
                   <path d="M 0 0.6 L 5.5 3 L 0 5.4 z" fill="#9b522c"/>
                 </marker>
               </defs>
-              <!-- Forward channel: REQ (Core -> NoC -> Accelerator) -->
-              <g fill="none" stroke="rgba(30,75,82,0.58)" stroke-width="1.15" marker-end="url(#arr-req)">
-                <path d="M 102 18 H 166"/>
-                <path d="M 252 18 H 316"/>
+              <!-- Forward channel: Core -> NoC -> Accelerator -->
+              <g fill="none" stroke="rgba(30,75,82,0.58)" stroke-width="1.1" marker-end="url(#arr-req)">
+                <path d="M 98 12 H 164"/>
+                <path d="M 254 12 H 320"/>
               </g>
-              <!-- Return channel: RSP (Accelerator -> NoC -> Core) -->
-              <g fill="none" stroke="rgba(155,82,44,0.58)" stroke-width="1.15" marker-end="url(#arr-rsp)">
-                <path d="M 318 32 H 254"/>
-                <path d="M 168 32 H 104"/>
+              <!-- Return channel: Accelerator -> NoC -> Core -->
+              <g fill="none" stroke="rgba(155,82,44,0.58)" stroke-width="1.1" marker-end="url(#arr-rsp)">
+                <path d="M 322 22 H 256"/>
+                <path d="M 166 22 H 100"/>
+              </g>
+              <!-- Vertical shared-memory links: NoC <-> Memory -->
+              <g fill="none" stroke-width="1.1">
+                <path d="M 196 30 V 48" stroke="rgba(30,75,82,0.58)" marker-end="url(#arr-req)"/>
+                <path d="M 224 50 V 32" stroke="rgba(155,82,44,0.58)" marker-end="url(#arr-rsp)"/>
               </g>
               <!-- Channel micro-labels -->
-              <g font-family="IBM Plex Mono, monospace" font-size="6.8" text-anchor="middle" font-weight="500">
-                <text x="135" y="13" fill="#1e4b52">REQ</text>
-                <text x="285" y="13" fill="#1e4b52">REQ</text>
-                <text x="135" y="42" fill="#9b522c">RSP</text>
-                <text x="285" y="42" fill="#9b522c">RSP</text>
+              <g font-family="IBM Plex Mono, monospace" font-size="6.4" text-anchor="middle" font-weight="500">
+                <text x="132" y="8" fill="#1e4b52">REQ</text>
+                <text x="288" y="8" fill="#1e4b52">REQ</text>
+                <text x="132" y="30" fill="#9b522c">RSP</text>
+                <text x="288" y="30" fill="#9b522c">RSP</text>
+                <text x="190" y="42" text-anchor="end" fill="#1e4b52">MEM</text>
+                <text x="230" y="42" text-anchor="start" fill="#9b522c">DAT</text>
               </g>
               <!-- Packet layer -->
               <g id="pkt-layer"></g>
               <!-- Clickable blocks -->
-              <g font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" dominant-baseline="central">
+              <g font-family="IBM Plex Mono, monospace" font-size="9.6" text-anchor="middle" dominant-baseline="central">
                 <g id="grp-core" class="soc-node" role="button" tabindex="0" aria-label="Inspect Core timeline">
-                  <rect id="n-core" x="8" y="10" width="94" height="30" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
-                  <text id="t-core" x="55" y="25" fill="#171b1e">Core</text>
+                  <rect id="n-core" x="8" y="4" width="90" height="26" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <text id="t-core" x="53" y="17" fill="#171b1e">Core</text>
                 </g>
 
                 <g id="grp-noc" class="soc-node" role="button" tabindex="0" aria-label="Inspect NoC timeline">
-                  <rect id="n-noc" x="168" y="10" width="84" height="30" rx="2" fill="rgba(30,75,82,0.08)" stroke="#1e4b52" stroke-width="1.5"/>
-                  <text id="t-noc" x="210" y="25" fill="#1e4b52" font-weight="500">NoC</text>
+                  <rect id="n-noc" x="166" y="4" width="88" height="26" rx="2" fill="rgba(30,75,82,0.08)" stroke="#1e4b52" stroke-width="1.5"/>
+                  <text id="t-noc" x="210" y="17" fill="#1e4b52" font-weight="500">NoC</text>
                 </g>
 
                 <g id="grp-acc" class="soc-node" role="button" tabindex="0" aria-label="Inspect Accelerator timeline">
-                  <rect id="n-acc" x="318" y="10" width="94" height="30" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
-                  <text id="t-acc" x="365" y="25" fill="#171b1e">Accelerator</text>
+                  <rect id="n-acc" x="322" y="4" width="90" height="26" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <text id="t-acc" x="367" y="17" fill="#171b1e">Accelerator</text>
+                </g>
+
+                <g id="grp-mem" class="soc-node" role="button" tabindex="0" aria-label="Inspect Memory timeline">
+                  <rect id="n-mem" x="166" y="50" width="88" height="22" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <text id="t-mem" x="210" y="61" fill="#171b1e">Memory</text>
                 </g>
               </g>
             </svg>
@@ -752,7 +764,7 @@
           </div>
         </div>
         <p class="fig-caption">
-          Click <strong>Core</strong>, <strong>NoC</strong>, or <strong>Accelerator</strong> to switch the system-level view; toggle <strong>Burst</strong> to raise load.
+          Click <strong>Core</strong>, <strong>NoC</strong>, <strong>Accelerator</strong>, or <strong>Memory</strong> to switch the system-level view; toggle <strong>Burst</strong> to raise load.
         </p>
         <p class="fig-caption" style="margin-top: 0.35rem;">
           <strong>2027 focus:</strong> exploring <em>SysML v2</em> system models paired with AI agents for SoC architecture and verification.
@@ -1129,20 +1141,24 @@
       const wctx = waveCanvas.getContext('2d');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      const BLOCK_KEYS = ['core', 'noc', 'acc', 'mem'];
       const groups = {
         core: document.getElementById('grp-core'),
         noc: document.getElementById('grp-noc'),
         acc: document.getElementById('grp-acc'),
+        mem: document.getElementById('grp-mem'),
       };
       const nodes = {
         core: document.getElementById('n-core'),
         noc: document.getElementById('n-noc'),
         acc: document.getElementById('n-acc'),
+        mem: document.getElementById('n-mem'),
       };
       const texts = {
         core: document.getElementById('t-core'),
         noc: document.getElementById('t-noc'),
         acc: document.getElementById('t-acc'),
+        mem: document.getElementById('t-mem'),
       };
       const colors = { rd: '#1e4b52', wr: '#9b522c' };
 
@@ -1150,190 +1166,286 @@
         core: { scope: 'Core view', utilTitle: 'CORE ACTIVITY' },
         noc: { scope: 'NoC view', utilTitle: 'NoC UTILIZATION' },
         acc: { scope: 'Accelerator view', utilTitle: 'ACCELERATOR LOAD' },
+        mem: { scope: 'Memory view', utilTitle: 'MEMORY BANDWIDTH' },
       };
 
       const LEN = 18;
       const UTIL_LEN = 48;
       const sim = {
-        core: { irq: [], ctrl: [], state: [], mem: [], util: [] },
-        noc: { req: [], rsp: [], txn: [], q: [], warn: [], util: [] },
+        core: { irq: [], ctrl: [], state: [], outs: [], util: [] },
+        noc: { req: [], mem: [], txn: [], q: [], warn: [], util: [] },
         acc: { job: [], dma: [], stage: [], load: [], util: [] },
+        mem: { rd: [], wr: [], op: [], bw: [], util: [] },
       };
-      const MAX_OUTSTANDING = 6;
+      const MAX_OUTSTANDING = 5;
       let selected = 'noc';
       let mode = 'steady';
       let burstLeft = 0;
       let nextJobId = 0;
 
       // Real causal discrete-event state (starts completely empty & idle!).
-      let outstanding = 0;       // credits used at Core (REQ issued, RSP not yet back)
-      let coreCooldown = 0;      // cycles before Core issues next REQ in steady mode
-      let coreToNoc = null;      // REQ travelling Core -> NoC
-      let nocToAcc = null;       // REQ travelling NoC -> Accelerator
-      let accQueue = [];         // arrived REQs waiting in Accelerator input FIFO
-      let accStage = 'IDLE';     // IDLE | LOAD | RUN | STORE
+      // Full chain: Core --REQ--> NoC --> Acc --RD_REQ--> NoC --> Mem --RD_DATA--> NoC --> Acc
+      //             Acc [RUN] --WR_REQ--> NoC --> Mem --WR_ACK--> NoC --> Acc --RSP--> NoC --> Core [SYNC]
+      let outstanding = 0;
+      let coreCooldown = 0;
+
+      // Physical 1-hop links in flight (at most 1 flit per link per cycle)
+      let coreToNoc = null;
+      let nocToAcc = null;
+      let accToNoc = null;
+      let nocToCore = null;
+      let nocToMem = null;
+      let memToNoc = null;
+
+      // Real per-port queues (causes genuine contention & backpressure in Burst mode!)
+      let nocToAccQ = [];
+      let nocToMemQ = [];
+      let nocToCoreQ = [];
+      let accJobQ = [];
+      let accOutQ = [];
+      let memReqQ = [];
+      let memBusy = null;   // { pkt, timer }
+
+      let accStage = 'IDLE'; // IDLE | RD_WT | RUN | WR_WT | DONE
       let accTimer = 0;
       let accJob = null;
-      let accToNoc = null;       // RSP travelling Accelerator -> NoC
-      let nocToCore = null;      // RSP travelling NoC -> Core
 
       let qLevel = 0;
-      let packets = [];          // visual SVG dots coupled 1:1 to hop segments
+      let packets = [];
       let tickAcc = 0;
       let lastTs = 0;
       let raf = 0;
-      const nodeFlash = { core: 0, noc: 0, acc: 0 };
+      const nodeFlash = { core: 0, noc: 0, acc: 0, mem: 0 };
 
       function pushCap(arr, val, maxLen = LEN) {
         arr.push(val);
         if (arr.length > maxLen) arr.shift();
       }
 
-      function spawnHop(dir, stage, kind) {
+      function spawnHop(link, pktType) {
+        const isWr = pktType === 'WR_REQ' || pktType === 'WR_ACK' || pktType === 'RSP';
+        const kind = isWr ? 'wr' : 'rd';
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('r', kind === 'wr' ? '2.8' : '2.4');
+        dot.setAttribute('r', isWr ? '2.4' : '2.2');
         dot.setAttribute('fill', colors[kind]);
         pktLayer.appendChild(dot);
-        packets.push({ dir, stage, t: 0, el: dot });
+        packets.push({ link, t: 0, el: dot });
       }
 
       function stepCycle(spawnVisual = true) {
         const bursting = mode === 'burst' || burstLeft > 0;
         if (burstLeft > 0) burstLeft--;
 
-        // 1) Advance in-flight hops from previous cycle (strictly causal!).
-        const arrivedAtCore = nocToCore;
-        const nextNocToCore = accToNoc;
-        const arrivedAtAcc = nocToAcc;
-        const nextNocToAcc = coreToNoc;
-        nocToCore = nextNocToCore;
-        nocToAcc = nextNocToAcc;
+        // 1) Deliver flits arriving at end of previous cycle's 1-hop links.
+        const atCore = nocToCore;
+        const atAcc = nocToAcc;
+        const atMem = nocToMem;
+        const fromCore = coreToNoc;
+        const fromAcc = accToNoc;
+        const fromMem = memToNoc;
+
+        nocToCore = null;
+        nocToAcc = null;
+        nocToMem = null;
         coreToNoc = null;
         accToNoc = null;
+        memToNoc = null;
 
         let cIrq = 0;
-        if (arrivedAtCore !== null) {
+        if (atCore) {
           outstanding = Math.max(0, outstanding - 1);
           cIrq = 1;
           nodeFlash.core = 0.9;
         }
-        if (arrivedAtAcc !== null) {
-          accQueue.push(arrivedAtAcc);
-          nodeFlash.acc = 0.7;
+
+        // Route packets entering NoC into per-output-port FIFOs
+        if (fromCore) {
+          nocToAccQ.push(fromCore);
+          nodeFlash.noc = 0.75;
         }
-        if (nextNocToAcc !== null || nextNocToCore !== null) {
+        if (fromAcc) {
+          if (fromAcc.type === 'RSP') nocToCoreQ.push(fromAcc);
+          else nocToMemQ.push(fromAcc);
+          nodeFlash.noc = 0.75;
+        }
+        if (fromMem) {
+          nocToAccQ.push(fromMem);
           nodeFlash.noc = 0.75;
         }
 
-        // 2) Step Accelerator strictly on arrived requests (LOAD -> RUN -> STORE -> emit RSP).
-        let rspOut = null;
+        // Deliver packets arriving at Accelerator
+        let rdDataArrived = false;
+        let wrAckArrived = false;
+        if (atAcc) {
+          nodeFlash.acc = 0.75;
+          if (atAcc.type === 'REQ') {
+            accJobQ.push(atAcc.id);
+          } else if (atAcc.type === 'RD_DATA' && accStage === 'RD_WT' && atAcc.id === accJob) {
+            rdDataArrived = true;
+          } else if (atAcc.type === 'WR_ACK' && accStage === 'WR_WT' && atAcc.id === accJob) {
+            wrAckArrived = true;
+          }
+        }
+
+        // Deliver packets arriving at Memory
+        if (atMem) {
+          memReqQ.push(atMem);
+          nodeFlash.mem = 0.8;
+        }
+
+        // 2) Step Memory (1-cycle read/write service latency).
+        let memRd = 0;
+        let memWr = 0;
+        let memOp = 'IDLE';
+        if (memBusy) {
+          memBusy.timer--;
+          if (memBusy.timer <= 0) {
+            const req = memBusy.pkt;
+            if (req.type === 'RD_REQ') {
+              memToNoc = { id: req.id, type: 'RD_DATA' };
+              memRd = 1;
+              memOp = 'RD';
+            } else {
+              memToNoc = { id: req.id, type: 'WR_ACK' };
+              memWr = 1;
+              memOp = 'WR';
+            }
+            nodeFlash.mem = 0.9;
+            memBusy = null;
+          } else {
+            memOp = memBusy.pkt.type === 'RD_REQ' ? 'RD' : 'WR';
+          }
+        }
+        if (!memBusy && memReqQ.length > 0) {
+          const nextReq = memReqQ.shift();
+          memBusy = { pkt: nextReq, timer: 1 };
+          if (nextReq.type === 'RD_REQ') {
+            memRd = 1;
+            memOp = 'RD';
+          } else {
+            memWr = 1;
+            memOp = 'WR';
+          }
+          nodeFlash.mem = 0.75;
+        }
+
+        // 3) Step Accelerator strictly causally: IDLE -> RD_WT -> RUN -> WR_WT -> DONE (emit RSP).
         let aDma = 0;
-        if (accStage !== 'IDLE') {
+        if (accStage === 'DONE') {
+          accStage = 'IDLE';
+        }
+        if (accStage === 'IDLE' && accJobQ.length > 0) {
+          accJob = accJobQ.shift();
+          accOutQ.push({ id: accJob, type: 'RD_REQ' });
+          accStage = 'RD_WT';
+          aDma = 1;
+        } else if (accStage === 'RD_WT' && rdDataArrived) {
+          accStage = 'RUN';
+          accTimer = bursting ? 1 : 2;
+          aDma = 1;
+        } else if (accStage === 'RUN') {
           accTimer--;
           if (accTimer <= 0) {
-            if (accStage === 'LOAD') {
-              accStage = 'RUN';
-              accTimer = bursting ? 1 : 2;
-            } else if (accStage === 'RUN') {
-              accStage = 'STORE';
-              accTimer = 1;
-            } else if (accStage === 'STORE') {
-              rspOut = accJob; // genuine causal response for completed job!
-              accJob = null;
-              if (accQueue.length > 0) {
-                accJob = accQueue.shift();
-                accStage = 'LOAD';
-                accTimer = 1;
-              } else {
-                accStage = 'IDLE';
-                accTimer = 0;
-              }
-            }
+            accOutQ.push({ id: accJob, type: 'WR_REQ' });
+            accStage = 'WR_WT';
+            aDma = 1;
           }
-        } else if (accQueue.length > 0) {
-          accJob = accQueue.shift();
-          accStage = 'LOAD';
-          accTimer = 1;
-        }
-
-        if (rspOut !== null) {
-          accToNoc = rspOut;
-          aDma = 1;
-        } else if (accStage === 'LOAD' || accStage === 'STORE') {
+        } else if (accStage === 'WR_WT' && wrAckArrived) {
+          accOutQ.push({ id: accJob, type: 'RSP' });
+          accJob = null;
+          accStage = 'DONE';
           aDma = 1;
         }
 
-        // 3) Step Core with real credit-based flow control (MAX_OUTSTANDING = 6).
+        // Arbitrate Accelerator outgoing link (1 flit/cycle)
+        if (accOutQ.length > 0) {
+          accToNoc = accOutQ.shift();
+          aDma = 1;
+        }
+
+        // 4) Arbitrate NoC outgoing links (1 flit/port/cycle)
+        if (nocToAccQ.length > 0) {
+          // Prioritize memory completions over new Core REQs to avoid deadlocks/starvation
+          const compIdx = nocToAccQ.findIndex(p => p.type !== 'REQ');
+          nocToAcc = compIdx >= 0 ? nocToAccQ.splice(compIdx, 1)[0] : nocToAccQ.shift();
+        }
+        if (nocToMemQ.length > 0) nocToMem = nocToMemQ.shift();
+        if (nocToCoreQ.length > 0) nocToCore = nocToCoreQ.shift();
+
+        // 5) Step Core with credit-based flow control.
         let cState = 'IDLE';
         let cCtrl = 0;
-        let reqOut = null;
         const creditFull = outstanding >= MAX_OUTSTANDING;
-
-        if (cIrq) {
-          cState = 'SYNC';
-        }
+        if (cIrq) cState = 'SYNC';
         if (coreCooldown > 0) coreCooldown--;
 
         if (!creditFull && coreCooldown === 0) {
-          reqOut = nextJobId++;
-          coreToNoc = reqOut;
+          coreToNoc = { id: nextJobId++, type: 'REQ' };
           outstanding++;
           cCtrl = 1;
           if (!cIrq) cState = 'ISSUE';
-          coreCooldown = bursting ? 1 : 3;
+          coreCooldown = bursting ? 1 : 11;
         } else if (creditFull && !cIrq) {
           cState = 'WAIT';
         } else if (!cIrq && outstanding > 0) {
           cState = 'POLL';
         }
 
-        const cMem = cCtrl ? 0.85 : (cIrq ? 0.65 : (outstanding > 0 ? 0.35 : 0.06));
-        const aJob = accStage !== 'IDLE' ? 1 : 0;
-        const aLoad = accStage === 'RUN' ? 0.92 : ((accStage === 'LOAD' || accStage === 'STORE') ? 0.56 : (rspOut !== null ? 0.35 : 0.04));
-
+        // 6) Record signals for all 4 views.
+        const cOuts = Math.max(0.04, outstanding / MAX_OUTSTANDING);
         pushCap(sim.core.irq, cIrq);
         pushCap(sim.core.ctrl, cCtrl);
         pushCap(sim.core.state, cState);
-        pushCap(sim.core.mem, cMem);
-        pushCap(sim.core.util, Math.min(0.98, (cCtrl ? 0.78 : cIrq ? 0.70 : creditFull ? 0.45 : outstanding > 0 ? 0.32 : 0.05)), UTIL_LEN);
+        pushCap(sim.core.outs, cOuts);
+        pushCap(sim.core.util, Math.min(0.98, cCtrl ? 0.78 : cIrq ? 0.7 : creditFull ? 0.45 : outstanding > 0 ? 0.3 : 0.05), UTIL_LEN);
 
+        const aJob = accStage !== 'IDLE' ? 1 : 0;
+        const aLoad = accStage === 'RUN' ? 0.94 : (accStage === 'RD_WT' || accStage === 'WR_WT' ? 0.56 : accStage === 'DONE' ? 0.38 : 0.04);
         pushCap(sim.acc.job, aJob);
         pushCap(sim.acc.dma, aDma);
         pushCap(sim.acc.stage, accStage);
         pushCap(sim.acc.load, aLoad);
         pushCap(sim.acc.util, Math.min(0.98, aLoad), UTIL_LEN);
 
-        // 4) Record real NoC activity (wires active on this cycle).
-        const reqActive = (coreToNoc !== null || nocToAcc !== null) ? 1 : 0;
-        const rspActive = (accToNoc !== null || nocToCore !== null) ? 1 : 0;
-        const inFlightNow =
-          (coreToNoc !== null ? 1 : 0) +
-          (nocToAcc !== null ? 1 : 0) +
-          (accToNoc !== null ? 1 : 0) +
-          (nocToCore !== null ? 1 : 0) +
-          accQueue.length;
-        qLevel = Math.min(1, inFlightNow / MAX_OUTSTANDING);
+        const mBw = memOp === 'IDLE' ? 0.04 : Math.min(0.96, 0.55 + Math.min(0.4, memReqQ.length * 0.22));
+        pushCap(sim.mem.rd, memRd);
+        pushCap(sim.mem.wr, memWr);
+        pushCap(sim.mem.op, memOp);
+        pushCap(sim.mem.bw, mBw);
+        pushCap(sim.mem.util, memOp === 'IDLE' ? 0.04 : mBw, UTIL_LEN);
+
+        const reqActive = (coreToNoc || nocToCore || (nocToAcc && nocToAcc.type === 'REQ') || (accToNoc && accToNoc.type === 'RSP')) ? 1 : 0;
+        const memActive = (nocToMem || memToNoc || (nocToAcc && nocToAcc.type !== 'REQ') || (accToNoc && accToNoc.type !== 'RSP')) ? 1 : 0;
+        const buffered = nocToAccQ.length + nocToMemQ.length + nocToCoreQ.length + memReqQ.length + accJobQ.length + accOutQ.length;
+        const inFlight = [coreToNoc, nocToAcc, accToNoc, nocToCore, nocToMem, memToNoc].filter(Boolean).length;
+        qLevel = Math.min(1, (buffered + inFlight * 0.5) / 6);
+        const isCongested = buffered >= 2 || creditFull;
 
         let txn = '';
-        if (creditFull) txn = 'WAIT';
-        else if (reqActive && rspActive) txn = 'RD/WR';
-        else if (reqActive) txn = bursting ? 'BST' : 'REQ';
-        else if (rspActive) txn = 'RSP';
+        if (reqActive && memActive) txn = 'RD/WR';
+        else if (nocToMem && nocToMem.type === 'WR_REQ') txn = 'WR';
+        else if (memToNoc && memToNoc.type === 'WR_ACK') txn = 'ACK';
+        else if (nocToMem && nocToMem.type === 'RD_REQ') txn = 'RD';
+        else if (memToNoc && memToNoc.type === 'RD_DATA') txn = 'DAT';
+        else if (coreToNoc || (nocToAcc && nocToAcc.type === 'REQ')) txn = bursting ? 'BST' : 'REQ';
+        else if (nocToCore || (accToNoc && accToNoc.type === 'RSP')) txn = 'RSP';
+        else if (creditFull) txn = 'WAIT';
 
         pushCap(sim.noc.req, reqActive);
-        pushCap(sim.noc.rsp, rspActive);
+        pushCap(sim.noc.mem, memActive);
         pushCap(sim.noc.txn, txn);
         pushCap(sim.noc.q, Math.max(0.03, qLevel));
-        pushCap(sim.noc.warn, creditFull ? 1 : 0);
-        const nUtil = Math.min(1, (reqActive * 0.4 + rspActive * 0.4 + Math.min(0.2, accQueue.length * 0.08)));
-        pushCap(sim.noc.util, nUtil, UTIL_LEN);
+        pushCap(sim.noc.warn, isCongested ? 1 : 0);
+        pushCap(sim.noc.util, Math.min(1, inFlight / 4 + Math.min(0.25, buffered * 0.08)), UTIL_LEN);
 
-        // 5) Spawn exact 1-hop visual beads for every physically occupied link.
+        // 7) Spawn exact 1-hop visual beads for every physically occupied link.
         if (spawnVisual) {
-          if (coreToNoc !== null) spawnHop(1, 0, 'rd');
-          if (nocToAcc !== null) spawnHop(1, 1, 'rd');
-          if (accToNoc !== null) spawnHop(-1, 0, 'wr');
-          if (nocToCore !== null) spawnHop(-1, 1, 'wr');
+          if (coreToNoc) spawnHop('core_to_noc', coreToNoc.type);
+          if (nocToAcc) spawnHop('noc_to_acc', nocToAcc.type);
+          if (accToNoc) spawnHop('acc_to_noc', accToNoc.type);
+          if (nocToCore) spawnHop('noc_to_core', nocToCore.type);
+          if (nocToMem) spawnHop('noc_to_mem', nocToMem.type);
+          if (memToNoc) spawnHop('mem_to_noc', memToNoc.type);
         }
 
         updateReadout();
@@ -1351,8 +1463,11 @@
         } else if (selected === 'core') {
           const last = sim.core.state[sim.core.state.length - 1] || 'IDLE';
           statEl.textContent = `${last.toLowerCase()} · ${uPct}%`;
-        } else {
+        } else if (selected === 'acc') {
           const last = sim.acc.stage[sim.acc.stage.length - 1] || 'IDLE';
+          statEl.textContent = `${last.toLowerCase()} · ${uPct}%`;
+        } else {
+          const last = sim.mem.op[sim.mem.op.length - 1] || 'IDLE';
           statEl.textContent = `${last.toLowerCase()} · ${uPct}%`;
         }
       }
@@ -1360,7 +1475,7 @@
       function applyNodeStyles() {
         const bursting = mode === 'burst' || burstLeft > 0;
         const accent = bursting ? '#9b522c' : '#1e4b52';
-        for (const k of ['core', 'noc', 'acc']) {
+        for (const k of BLOCK_KEYS) {
           const isSel = selected === k;
           const isFlash = nodeFlash[k] > 0.1;
           nodes[k].setAttribute('fill', isSel ? (bursting ? 'rgba(155,82,44,0.09)' : 'rgba(30,75,82,0.09)') : '#f5f2eb');
@@ -1372,19 +1487,19 @@
       }
 
       function seed() {
-        // Start genuinely idle with zero pre-faked responses or queue load.
         for (let i = 0; i < UTIL_LEN; i++) {
           sim.core.util.push(0);
           sim.noc.util.push(0);
           sim.acc.util.push(0);
+          sim.mem.util.push(0);
         }
         for (let i = 0; i < LEN; i++) {
           sim.core.irq.push(0);
           sim.core.ctrl.push(0);
           sim.core.state.push('IDLE');
-          sim.core.mem.push(0.05);
+          sim.core.outs.push(0.04);
           sim.noc.req.push(0);
-          sim.noc.rsp.push(0);
+          sim.noc.mem.push(0);
           sim.noc.txn.push('');
           sim.noc.q.push(0.03);
           sim.noc.warn.push(0);
@@ -1392,6 +1507,10 @@
           sim.acc.dma.push(0);
           sim.acc.stage.push('IDLE');
           sim.acc.load.push(0.04);
+          sim.mem.rd.push(0);
+          sim.mem.wr.push(0);
+          sim.mem.op.push('IDLE');
+          sim.mem.bw.push(0.04);
         }
         updateReadout();
       }
@@ -1409,7 +1528,7 @@
       }
 
       function drawUtil() {
-        const { w, h } = resizeCanvas(utilCanvas, 44);
+        const { w, h } = resizeCanvas(utilCanvas, 58);
         uctx.clearRect(0, 0, w, h);
         const hist = sim[selected].util;
         const bursting = mode === 'burst' || burstLeft > 0;
@@ -1463,11 +1582,11 @@
             { kind: 'bit', name: 'IRQ', arr: sim.core.irq, y: 4, rh: 8, color: '#9b522c' },
             { kind: 'bit', name: 'CTRL', arr: sim.core.ctrl, y: 17, rh: 8, color: '#1e4b52' },
             { kind: 'cap', name: 'STATE', arr: sim.core.state, y: 30, rh: 12 },
-            { kind: 'bar', name: 'MEM', arr: sim.core.mem, y: 47, rh: 9, color: 'rgba(30, 75, 82, 0.45)' },
+            { kind: 'bar', name: 'OUTS', arr: sim.core.outs, y: 47, rh: 9, color: 'rgba(30, 75, 82, 0.45)' },
           ],
           noc: [
             { kind: 'bit', name: 'REQ', arr: sim.noc.req, y: 4, rh: 8, color: '#1e4b52' },
-            { kind: 'bit', name: 'RSP', arr: sim.noc.rsp, y: 17, rh: 8, color: '#9b522c' },
+            { kind: 'bit', name: 'MEM', arr: sim.noc.mem, y: 17, rh: 8, color: '#9b522c' },
             { kind: 'cap', name: 'TXN', arr: sim.noc.txn, y: 30, rh: 12, warn: sim.noc.warn },
             { kind: 'bar', name: 'QUEUE', arr: sim.noc.q, y: 47, rh: 9, warn: sim.noc.warn },
           ],
@@ -1477,11 +1596,16 @@
             { kind: 'cap', name: 'STAGE', arr: sim.acc.stage, y: 30, rh: 12 },
             { kind: 'bar', name: 'LOAD', arr: sim.acc.load, y: 47, rh: 9, color: 'rgba(155, 82, 44, 0.45)' },
           ],
+          mem: [
+            { kind: 'bit', name: 'RD', arr: sim.mem.rd, y: 4, rh: 8, color: '#1e4b52' },
+            { kind: 'bit', name: 'WR', arr: sim.mem.wr, y: 17, rh: 8, color: '#9b522c' },
+            { kind: 'cap', name: 'OP', arr: sim.mem.op, y: 30, rh: 12 },
+            { kind: 'bar', name: 'BW', arr: sim.mem.bw, y: 47, rh: 9, color: 'rgba(30, 75, 82, 0.45)' },
+          ],
         };
 
         const rows = views[selected];
 
-        // Vertical time-slot grid & congestion shading (NoC view)
         for (let i = 0; i < LEN; i++) {
           const x = labelW + i * cw;
           if (selected === 'noc' && sim.noc.warn[i]) {
@@ -1537,7 +1661,7 @@
                 wctx.stroke();
                 continue;
               }
-              const isWarm = lbl === 'WAIT' || lbl === 'BST' || lbl === 'CFG' || lbl === 'STORE' || (r.warn && r.warn[i]);
+              const isWarm = lbl === 'WAIT' || lbl === 'BST' || lbl === 'WR' || lbl === 'WR_WT' || lbl === 'ACK' || (r.warn && r.warn[i]);
               wctx.beginPath();
               wctx.moveTo(x + slant, ry);
               wctx.lineTo(x + cw - slant, ry);
@@ -1579,17 +1703,20 @@
             p.el.remove();
             continue;
           }
-          const y = p.dir > 0 ? 18 : 32;
-          const x = p.dir > 0
-            ? (p.stage === 0 ? 102 + p.t * 64 : 252 + p.t * 64)
-            : (p.stage === 0 ? 318 - p.t * 64 : 168 - p.t * 64);
+          let x = 0, y = 0;
+          if (p.link === 'core_to_noc') { x = 98 + p.t * 66; y = 12; }
+          else if (p.link === 'noc_to_acc') { x = 254 + p.t * 66; y = 12; }
+          else if (p.link === 'acc_to_noc') { x = 322 - p.t * 66; y = 22; }
+          else if (p.link === 'noc_to_core') { x = 166 - p.t * 66; y = 22; }
+          else if (p.link === 'noc_to_mem') { x = 196; y = 30 + p.t * 18; }
+          else if (p.link === 'mem_to_noc') { x = 224; y = 48 - p.t * 18; }
           p.el.setAttribute('cx', x.toFixed(1));
-          p.el.setAttribute('cy', y);
+          p.el.setAttribute('cy', y.toFixed(1));
           next.push(p);
         }
         packets = next;
 
-        for (const k of ['core', 'noc', 'acc']) {
+        for (const k of BLOCK_KEYS) {
           nodeFlash[k] = Math.max(0, nodeFlash[k] - dt * 2.8);
         }
         applyNodeStyles();
@@ -1620,7 +1747,7 @@
         drawWave();
       }
 
-      for (const k of ['core', 'noc', 'acc']) {
+      for (const k of BLOCK_KEYS) {
         groups[k].addEventListener('click', () => selectBlock(k));
         groups[k].addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
