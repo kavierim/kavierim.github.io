@@ -9,7 +9,7 @@
 
 ## Applied AI & Tools
 - [ai-podcast](https://kavierim.github.io/ai-podcast/) — Automated Finnish AI news podcast (Gemini + GitHub Actions, twice daily).
-- [MCP_LTM_Server](https://github.com/kavierim/MCP_LTM_Server) — Networked long-term memory server for LLMs over MCP (HTTP/SSE).
+- [MCP_LTM_Server](https://github.com/kavierim/MCP_LTM_Server) — Multi-bundle memory server for AI agents over MCP, backed by plain Open Knowledge Format (OKF v0.3) Markdown directories with per-agent read/write ACLs and relative links for Obsidian and code editors.
 - [Infinity_AudioBook](https://github.com/kavierim/Infinity_AudioBook) — Real-time LLM-to-TTS audiobook player (`en` / `fi`).
 - [viikkokalenteri](https://kavierim.github.io/viikkokalenteri/) — Finnish weekly calendar with ISO weeks, weather, sun, and moon phases.
 
