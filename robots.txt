@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kavierim.github.io/sitemap.xml
+Sitemap: https://kavierim.github.io/ai-podcast/sitemap.xml
 Sitemap: https://kavierim.github.io/colibri-sv/sitemap.xml
 Sitemap: https://kavierim.github.io/poc-sv/sitemap.xml
