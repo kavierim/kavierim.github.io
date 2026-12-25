@@ -1115,14 +1115,26 @@
         noc: { req: [], rsp: [], txn: [], q: [], warn: [], util: [] },
         acc: { job: [], dma: [], stage: [], load: [], util: [] },
       };
+      const MAX_OUTSTANDING = 6;
       let selected = 'noc';
       let mode = 'steady';
       let burstLeft = 0;
-      let corePhase = 0;
-      let accPhase = 0;
-      let qLevel = 0.25;
-      let inFlight = 2;
-      let packets = [];
+      let nextJobId = 0;
+
+      // Real causal discrete-event state (starts completely empty & idle!).
+      let outstanding = 0;       // credits used at Core (REQ issued, RSP not yet back)
+      let coreCooldown = 0;      // cycles before Core issues next REQ in steady mode
+      let coreToNoc = null;      // REQ travelling Core -> NoC
+      let nocToAcc = null;       // REQ travelling NoC -> Accelerator
+      let accQueue = [];         // arrived REQs waiting in Accelerator input FIFO
+      let accStage = 'IDLE';     // IDLE | LOAD | RUN | STORE
+      let accTimer = 0;
+      let accJob = null;
+      let accToNoc = null;       // RSP travelling Accelerator -> NoC
+      let nocToCore = null;      // RSP travelling NoC -> Core
+
+      let qLevel = 0;
+      let packets = [];          // visual SVG dots coupled 1:1 to hop segments
       let tickAcc = 0;
       let lastTs = 0;
       let raf = 0;
@@ -1133,71 +1145,151 @@
         if (arr.length > maxLen) arr.shift();
       }
 
-      function spawnPacket(dir, kind) {
+      function spawnHop(dir, stage, kind) {
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dot.setAttribute('r', kind === 'wr' ? '2.8' : '2.4');
         dot.setAttribute('fill', colors[kind]);
         pktLayer.appendChild(dot);
-        packets.push({ dir, kind, stage: 0, t: 0, speed: 1.7 + Math.random() * 0.4, el: dot });
-        nodeFlash[dir > 0 ? 'core' : 'acc'] = 1;
+        packets.push({ dir, stage, t: 0, el: dot });
       }
 
       function stepCycle(spawnVisual = true) {
         const bursting = mode === 'burst' || burstLeft > 0;
         if (burstLeft > 0) burstLeft--;
 
-        // --- Core system state machine ---
-        const coreSeq = ['IDLE', 'CFG', 'ISSUE', 'ISSUE', 'POLL', 'SYNC', 'IDLE'];
-        const cState = bursting && Math.random() < 0.65 ? (Math.random() < 0.5 ? 'ISSUE' : 'CFG') : coreSeq[corePhase++ % coreSeq.length];
-        const cIrq = (cState === 'SYNC' && Math.random() < 0.6) || (bursting && Math.random() < 0.18) ? 1 : 0;
-        const cCtrl = (cState === 'CFG' || cState === 'ISSUE') ? 1 : 0;
-        const cMem = cState === 'IDLE' ? (Math.random() < 0.2 ? 0.35 : 0.08) : (cState === 'ISSUE' ? 0.85 : 0.55);
+        // 1) Advance in-flight hops from previous cycle (strictly causal!).
+        const arrivedAtCore = nocToCore;
+        const nextNocToCore = accToNoc;
+        const arrivedAtAcc = nocToAcc;
+        const nextNocToAcc = coreToNoc;
+        nocToCore = nextNocToCore;
+        nocToAcc = nextNocToAcc;
+        coreToNoc = null;
+        accToNoc = null;
+
+        let cIrq = 0;
+        if (arrivedAtCore !== null) {
+          outstanding = Math.max(0, outstanding - 1);
+          cIrq = 1;
+          nodeFlash.core = 0.9;
+        }
+        if (arrivedAtAcc !== null) {
+          accQueue.push(arrivedAtAcc);
+          nodeFlash.acc = 0.7;
+        }
+        if (nextNocToAcc !== null || nextNocToCore !== null) {
+          nodeFlash.noc = 0.75;
+        }
+
+        // 2) Step Accelerator strictly on arrived requests (LOAD -> RUN -> STORE -> emit RSP).
+        let rspOut = null;
+        let aDma = 0;
+        if (accStage !== 'IDLE') {
+          accTimer--;
+          if (accTimer <= 0) {
+            if (accStage === 'LOAD') {
+              accStage = 'RUN';
+              accTimer = bursting ? 1 : 2;
+            } else if (accStage === 'RUN') {
+              accStage = 'STORE';
+              accTimer = 1;
+            } else if (accStage === 'STORE') {
+              rspOut = accJob; // genuine causal response for completed job!
+              accJob = null;
+              if (accQueue.length > 0) {
+                accJob = accQueue.shift();
+                accStage = 'LOAD';
+                accTimer = 1;
+              } else {
+                accStage = 'IDLE';
+                accTimer = 0;
+              }
+            }
+          }
+        } else if (accQueue.length > 0) {
+          accJob = accQueue.shift();
+          accStage = 'LOAD';
+          accTimer = 1;
+        }
+
+        if (rspOut !== null) {
+          accToNoc = rspOut;
+          aDma = 1;
+        } else if (accStage === 'LOAD' || accStage === 'STORE') {
+          aDma = 1;
+        }
+
+        // 3) Step Core with real credit-based flow control (MAX_OUTSTANDING = 6).
+        let cState = 'IDLE';
+        let cCtrl = 0;
+        let reqOut = null;
+        const creditFull = outstanding >= MAX_OUTSTANDING;
+
+        if (cIrq) {
+          cState = 'SYNC';
+        }
+        if (coreCooldown > 0) coreCooldown--;
+
+        if (!creditFull && coreCooldown === 0) {
+          reqOut = nextJobId++;
+          coreToNoc = reqOut;
+          outstanding++;
+          cCtrl = 1;
+          if (!cIrq) cState = 'ISSUE';
+          coreCooldown = bursting ? 1 : 3;
+        } else if (creditFull && !cIrq) {
+          cState = 'WAIT';
+        } else if (!cIrq && outstanding > 0) {
+          cState = 'POLL';
+        }
+
+        const cMem = cCtrl ? 0.85 : (cIrq ? 0.65 : (outstanding > 0 ? 0.35 : 0.06));
+        const aJob = accStage !== 'IDLE' ? 1 : 0;
+        const aLoad = accStage === 'RUN' ? 0.92 : ((accStage === 'LOAD' || accStage === 'STORE') ? 0.56 : (rspOut !== null ? 0.35 : 0.04));
+
         pushCap(sim.core.irq, cIrq);
         pushCap(sim.core.ctrl, cCtrl);
         pushCap(sim.core.state, cState);
         pushCap(sim.core.mem, cMem);
-        const cUtil = Math.min(0.96, (cState === 'IDLE' ? 0.18 : cState === 'POLL' ? 0.42 : 0.72) + (bursting ? 0.18 : 0) + (Math.random() - 0.5) * 0.08);
-        pushCap(sim.core.util, cUtil, UTIL_LEN);
+        pushCap(sim.core.util, Math.min(0.98, (cCtrl ? 0.78 : cIrq ? 0.70 : creditFull ? 0.45 : outstanding > 0 ? 0.32 : 0.05)), UTIL_LEN);
 
-        // --- Accelerator system state machine ---
-        const accSeq = ['IDLE', 'LOAD', 'RUN', 'RUN', 'RUN', 'STORE', 'IDLE'];
-        const aStage = bursting && Math.random() < 0.72 ? (['LOAD', 'RUN', 'RUN', 'STORE'][Math.floor(Math.random() * 4)]) : accSeq[accPhase++ % accSeq.length];
-        const aJob = aStage !== 'IDLE' ? 1 : 0;
-        const aDma = (aStage === 'LOAD' || aStage === 'STORE') ? 1 : (bursting && aStage === 'RUN' && Math.random() < 0.35 ? 1 : 0);
-        const aLoad = aStage === 'RUN' ? (bursting ? 0.92 : 0.78) : (aStage === 'LOAD' || aStage === 'STORE' ? 0.52 : 0.08);
         pushCap(sim.acc.job, aJob);
         pushCap(sim.acc.dma, aDma);
-        pushCap(sim.acc.stage, aStage);
+        pushCap(sim.acc.stage, accStage);
         pushCap(sim.acc.load, aLoad);
-        pushCap(sim.acc.util, Math.min(0.98, Math.max(0.06, aLoad + (Math.random() - 0.5) * 0.06)), UTIL_LEN);
+        pushCap(sim.acc.util, Math.min(0.98, aLoad), UTIL_LEN);
 
-        // --- NoC system traffic & causal REQ -> RSP queue ---
-        const congested = qLevel > 0.68;
-        const req = (cCtrl || aDma || Math.random() < (bursting ? 0.78 : 0.42)) ? 1 : 0;
-        const rsp = (inFlight > 0 && Math.random() < (congested ? 0.86 : (bursting ? 0.74 : 0.60))) ? 1 : 0;
-        if (req) inFlight = Math.min(6, inFlight + 1);
-        if (rsp) inFlight = Math.max(0, inFlight - 1);
-        const targetQ = Math.min(0.95, Math.max(0.08, inFlight / 6));
-        qLevel = qLevel * 0.55 + targetQ * 0.45;
+        // 4) Record real NoC activity (wires active on this cycle).
+        const reqActive = (coreToNoc !== null || nocToAcc !== null) ? 1 : 0;
+        const rspActive = (accToNoc !== null || nocToCore !== null) ? 1 : 0;
+        const inFlightNow =
+          (coreToNoc !== null ? 1 : 0) +
+          (nocToAcc !== null ? 1 : 0) +
+          (accToNoc !== null ? 1 : 0) +
+          (nocToCore !== null ? 1 : 0) +
+          accQueue.length;
+        qLevel = Math.min(1, inFlightNow / MAX_OUTSTANDING);
 
         let txn = '';
-        if (congested && req) txn = 'WAIT';
-        else if (bursting && req) txn = 'BST';
-        else if (req && rsp) txn = 'RD/WR';
-        else if (req) txn = 'WR';
-        else if (rsp) txn = 'RD';
+        if (creditFull) txn = 'WAIT';
+        else if (reqActive && rspActive) txn = 'RD/WR';
+        else if (reqActive) txn = bursting ? 'BST' : 'REQ';
+        else if (rspActive) txn = 'RSP';
 
-        pushCap(sim.noc.req, req);
-        pushCap(sim.noc.rsp, rsp);
+        pushCap(sim.noc.req, reqActive);
+        pushCap(sim.noc.rsp, rspActive);
         pushCap(sim.noc.txn, txn);
-        pushCap(sim.noc.q, qLevel);
-        pushCap(sim.noc.warn, congested && req ? 1 : 0);
-        const nUtil = Math.min(0.98, Math.max(0.08, (req * 0.42 + rsp * 0.30 + qLevel * 0.28) + (Math.random() - 0.5) * 0.04));
+        pushCap(sim.noc.q, Math.max(0.03, qLevel));
+        pushCap(sim.noc.warn, creditFull ? 1 : 0);
+        const nUtil = Math.min(1, (reqActive * 0.4 + rspActive * 0.4 + Math.min(0.2, accQueue.length * 0.08)));
         pushCap(sim.noc.util, nUtil, UTIL_LEN);
 
-        if (spawnVisual && (req || rsp)) {
-          if (req) spawnPacket(1, 'rd');
-          if (rsp) spawnPacket(-1, 'wr');
+        // 5) Spawn exact 1-hop visual beads for every physically occupied link.
+        if (spawnVisual) {
+          if (coreToNoc !== null) spawnHop(1, 0, 'rd');
+          if (nocToAcc !== null) spawnHop(1, 1, 'rd');
+          if (accToNoc !== null) spawnHop(-1, 0, 'wr');
+          if (nocToCore !== null) spawnHop(-1, 1, 'wr');
         }
 
         updateReadout();
@@ -1236,12 +1328,28 @@
       }
 
       function seed() {
+        // Start genuinely idle with zero pre-faked responses or queue load.
         for (let i = 0; i < UTIL_LEN; i++) {
-          sim.core.util.push(0.32 + 0.12 * Math.sin(i * 0.25));
-          sim.noc.util.push(0.28 + 0.14 * Math.sin(i * 0.35));
-          sim.acc.util.push(0.38 + 0.22 * Math.sin(i * 0.2 + 0.8));
+          sim.core.util.push(0);
+          sim.noc.util.push(0);
+          sim.acc.util.push(0);
         }
-        for (let i = 0; i < LEN; i++) stepCycle(false);
+        for (let i = 0; i < LEN; i++) {
+          sim.core.irq.push(0);
+          sim.core.ctrl.push(0);
+          sim.core.state.push('IDLE');
+          sim.core.mem.push(0.05);
+          sim.noc.req.push(0);
+          sim.noc.rsp.push(0);
+          sim.noc.txn.push('');
+          sim.noc.q.push(0.03);
+          sim.noc.warn.push(0);
+          sim.acc.job.push(0);
+          sim.acc.dma.push(0);
+          sim.acc.stage.push('IDLE');
+          sim.acc.load.push(0.04);
+        }
+        updateReadout();
       }
 
       function resizeCanvas(c, cssH) {
@@ -1419,25 +1527,18 @@
         }
       }
 
-      function updatePackets(dt) {
+      function updatePackets(dt, cycleSec) {
         const next = [];
         for (const p of packets) {
-          p.t += dt * p.speed;
+          p.t += dt / cycleSec;
           if (p.t >= 1) {
-            if (p.stage === 0) {
-              p.stage = 1;
-              p.t = 0;
-              nodeFlash.noc = 0.8;
-            } else {
-              nodeFlash[p.dir > 0 ? 'acc' : 'core'] = 0.9;
-              p.el.remove();
-              continue;
-            }
+            p.el.remove();
+            continue;
           }
           const y = p.dir > 0 ? 18 : 32;
           const x = p.dir > 0
-            ? (p.stage === 0 ? 102 + p.t * 66 : 252 + p.t * 66)
-            : (p.stage === 0 ? 318 - p.t * 66 : 168 - p.t * 66);
+            ? (p.stage === 0 ? 102 + p.t * 64 : 252 + p.t * 64)
+            : (p.stage === 0 ? 318 - p.t * 64 : 168 - p.t * 64);
           p.el.setAttribute('cx', x.toFixed(1));
           p.el.setAttribute('cy', y);
           next.push(p);
@@ -1455,15 +1556,15 @@
         const dt = Math.min(0.05, (ts - lastTs) / 1000);
         lastTs = ts;
 
+        const cycleSec = mode === 'burst' || burstLeft > 0 ? 0.42 : 0.65;
         tickAcc += dt;
-        const cycleSec = mode === 'burst' || burstLeft > 0 ? 0.36 : 0.65;
         if (tickAcc >= cycleSec) {
           tickAcc -= cycleSec;
           stepCycle(true);
           drawUtil();
           drawWave();
         }
-        updatePackets(dt);
+        updatePackets(dt, cycleSec);
         if (!reduceMotion) raf = requestAnimationFrame(loop);
       }
 
@@ -1508,6 +1609,9 @@
       });
 
       seed();
+      if (reduceMotion) {
+        for (let i = 0; i < 12; i++) stepCycle(false);
+      }
       applyNodeStyles();
       drawUtil();
       drawWave();
