@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kari Vierimaa (kavierim) — Principal SoC Architect, RTL &amp; Rust/WASM Builder</title>
-  <meta name="description" content="Principal SoC Architect at Nokia (Oulu / Kempele, Finland). 25+ years from 3G to 6G, ASIC/SoC &amp; FPGA architecture. Creator of HotWire Lab (Rust/WASM), open SystemVerilog RTL (colibri-sv, poc-sv), and applied AI tools.">
+  <title>Kari Vierimaa</title>
+  <meta name="description" content="Principal SoC Architect at Nokia in Oulu, Finland. Over 25 years across wireless generations (3G to 6G), SoC/ASIC and FPGA architecture. Co-founder of Sarokal Test Systems.">
   <meta name="author" content="Kari Vierimaa">
-  <meta name="theme-color" content="#090e13">
+  <meta name="theme-color" content="#f5f2eb">
   <link rel="canonical" href="https://kavierim.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Kari Vierimaa (kavierim)">
-  <meta property="og:description" content="Principal SoC Architect · 6G &amp; AI-driven Silicon · HotWire Lab (Rust/WASM) · SystemVerilog RTL (colibri-sv, poc-sv).">
+  <meta property="og:title" content="Kari Vierimaa">
+  <meta property="og:description" content="Principal SoC Architect at Nokia. Oulu / Kempele, Finland. SoC/ASIC, 6G, SystemVerilog RTL, and Rust/WASM lab tools.">
   <meta property="og:url" content="https://kavierim.github.io/">
   <meta property="og:image" content="https://kavierim.github.io/assets/avatar.png">
   <meta name="twitter:card" content="summary">
@@ -46,669 +46,512 @@
 
   <style>
     :root {
-      --bg: #090e13;
-      --surface: rgba(15, 23, 32, 0.82);
-      --surface-solid: #0f1720;
-      --surface-hover: rgba(22, 34, 46, 0.94);
-      --line: rgba(148, 179, 200, 0.14);
-      --line-strong: rgba(86, 194, 214, 0.42);
-      --text: #eaf0f5;
-      --muted: #93a6b8;
-      --dim: #647788;
-      --accent: #56c2d6;
-      --accent-soft: rgba(86, 194, 214, 0.12);
-      --amber: #e29b62;
-      --amber-soft: rgba(226, 155, 98, 0.12);
-      --radius: 16px;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --paper: #f5f2eb;
+      --ink: #171b1e;
+      --ink-soft: #434c52;
+      --ink-muted: #6e777d;
+      --rule: rgba(23, 27, 30, 0.14);
+      --rule-strong: rgba(23, 27, 30, 0.34);
+      --accent: #1e4b52;
+      --rust: #9b522c;
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      line-height: 1.55;
-      background:
-        radial-gradient(900px 460px at 82% -8%, rgba(86, 194, 214, 0.12), transparent 62%),
-        radial-gradient(700px 420px at 10% 12%, rgba(226, 155, 98, 0.06), transparent 60%),
-        var(--bg);
-      min-height: 100vh;
-      overflow-x: hidden;
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle instrument grid overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(148, 179, 200, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 179, 200, 0.028) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent 70%);
-      z-index: -2;
-    }
-
-    #signal-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0.72;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    .wrap {
-      width: min(1080px, 100% - 2.5rem);
-      margin: 0 auto;
-    }
-
-    /* Top bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.4rem 0 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--text);
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .topnav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.15rem;
-    }
-    .topnav a { transition: color 0.15s ease; }
-    .topnav a:hover { color: var(--accent); }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2.5rem;
-      align-items: center;
-      padding: 3.6rem 0 2.6rem;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      padding: 0.34rem 0.72rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(86, 194, 214, 0.25);
-      margin-bottom: 1.2rem;
-    }
-    h1 {
+    body {
       margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5.8vw, 4.1rem);
-      font-weight: 700;
-      line-height: 1.03;
-      letter-spacing: -0.03em;
-    }
-    h1 .handle {
-      display: block;
-      font-size: clamp(1rem, 2vw, 1.22rem);
-      font-weight: 500;
-      font-family: var(--font-mono);
-      color: var(--muted);
-      letter-spacing: 0.01em;
-      margin-top: 0.5rem;
-    }
-    .lead {
-      max-width: 58ch;
-      margin: 1.2rem 0 1.55rem;
-      font-size: 1.06rem;
-      color: #c7d4e0;
-    }
-    .lead strong { color: var(--text); font-weight: 600; }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-bottom: 1.8rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.62rem 1.05rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--line-strong);
-      background: var(--surface-hover);
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #061318;
-      border-color: transparent;
-      font-weight: 600;
-    }
-    .btn-primary:hover {
-      background: #73d2e3;
-      border-color: transparent;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      background: var(--paper);
     }
 
-    .metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem 1.8rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-    .metric { display: flex; flex-direction: column; gap: 0.15rem; }
-    .metric strong { font-size: 1.02rem; color: var(--text); font-weight: 600; }
-    .metric span { color: var(--dim); font-size: 0.72rem; letter-spacing: 0.03em; }
-
-    .portrait-wrap {
-      position: relative;
-      width: 176px;
-      height: 176px;
-      flex-shrink: 0;
-    }
-    .portrait-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 1px solid rgba(86, 194, 214, 0.28);
-      border-top-color: var(--amber);
-      transform: rotate(-18deg);
-    }
-    .portrait {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(234, 240, 245, 0.14);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
-      background: #e9eef2;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Section label */
-    .sec-head {
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Header */
+    header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin: 2.3rem 0 1rem;
+      padding: 2rem 0 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
     }
-    .sec-head h2 {
+
+    .site-id {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      color: var(--ink-soft);
+    }
+
+    nav a {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 3.2rem 0 2.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5.2vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 0 0 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .intro {
+      margin: 0 0 1.15rem;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      max-width: 50ch;
+    }
+
+    .motto {
       margin: 0;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .portrait {
+      width: 210px;
+      height: 210px;
+      display: block;
+      object-fit: cover;
+      /* Melts the white paper backdrop of the watercolor seamlessly into --paper */
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+    }
+
+    /* Sections */
+    section {
+      padding: 2.4rem 0 0;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
-    }
-    .sec-head span {
-      font-size: 0.82rem;
-      color: var(--dim);
+      color: var(--ink-muted);
     }
 
-    /* Bento Grid */
-    .bento {
+    /* Projects index */
+    .project-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .project {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      padding: 1.35rem 1.4rem;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
-    }
-    .card:hover {
-      border-color: var(--line-strong);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-6 { grid-column: span 6; }
-    .span-4 { grid-column: span 4; }
-    .span-12 { grid-column: span 12; }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .card h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.24rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(86, 194, 214, 0.22);
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .tag-amber {
-      color: var(--amber);
-      background: var(--amber-soft);
-      border-color: rgba(226, 155, 98, 0.28);
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .card p strong { color: var(--text); font-weight: 500; }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: auto;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 0.32rem 0.62rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      color: #d6e1eb;
-      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
-    }
-    a.chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
     }
 
-    .sublist {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin-top: auto;
-    }
-    .subitem {
-      display: block;
-      padding: 0.72rem 0.85rem;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(9, 14, 19, 0.52);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .subitem:hover {
-      border-color: var(--line-strong);
-      background: rgba(15, 26, 36, 0.82);
-    }
-    .subitem .t {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text);
+    .project-name {
+      font-family: var(--serif);
+      font-size: 1.18rem;
       font-weight: 500;
-      margin-bottom: 0.22rem;
-    }
-    .subitem .d {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    /* Compact Window list */
-    .window-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.8rem;
-    }
-    .win-link {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding: 0.95rem 1rem;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .win-link:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
-    .win-link .name {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.96rem;
-    }
-    .win-link .host {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-    }
-    .win-link .desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* Timeline */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.75rem;
-      padding: 1.15rem 1.25rem;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-    .tl-item {
-      position: relative;
-      padding-left: 0.85rem;
-      border-left: 2px solid var(--line);
-    }
-    .tl-item.now { border-left-color: var(--accent); }
-    .tl-yr {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--dim);
-      margin-bottom: 0.2rem;
-    }
-    .tl-item.now .tl-yr { color: var(--accent); }
-    .tl-role {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.3;
     }
-    .tl-org {
+
+    .project-name a {
+      border-bottom: 1px solid var(--rule-strong);
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .project-name a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .project-meta {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .project-body {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .project-body p {
+      margin: 0;
+    }
+
+    .inline-links {
+      margin-top: 0.4rem;
+      font-family: var(--mono);
       font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .inline-links a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+    }
+
+    .inline-links a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .sep {
+      margin: 0 0.42rem;
+      color: var(--rule-strong);
+    }
+
+    /* Two-column plain notes */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      padding-top: 0.25rem;
+    }
+
+    .plain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .plain-list li {
+      padding: 0.62rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .plain-list a {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .plain-list a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Experience ledger */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--rule);
+      font-size: 0.92rem;
+    }
+
+    .ledger td {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: baseline;
+    }
+
+    .ledger .yr {
+      width: 132px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      padding-right: 1rem;
+    }
+
+    .ledger .what {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .ledger .org {
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    .ledger tr.current .yr {
+      color: var(--rust);
     }
 
     /* Footer */
     footer {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      align-items: baseline;
+      gap: 0.75rem 1.5rem;
       margin-top: 3rem;
-      padding: 1.6rem 0 2.4rem;
-      border-top: 1px solid var(--line);
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
       font-size: 0.82rem;
-      color: var(--dim);
+      color: var(--ink-muted);
     }
-    .socials {
+
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      gap: 0.95rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
     }
-    .socials a { color: var(--muted); transition: color 0.14s ease; }
-    .socials a:hover { color: var(--accent); }
 
-    @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; padding-top: 2.2rem; }
-      .portrait-wrap { width: 132px; height: 132px; order: -1; }
-      .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
-      .window-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-links a:hover {
+      color: var(--accent);
     }
-    @media (max-width: 520px) {
-      .wrap { width: min(100% - 1.5rem, 1080px); }
-      .sublist, .window-grid, .timeline { grid-template-columns: 1fr; }
-      .topnav { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .btn, .card, .win-link { transition: none; }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+        padding: 2.2rem 0 2rem;
+      }
+
+      .portrait {
+        width: 144px;
+        height: 144px;
+        order: -1;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+      }
+
+      .cols {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .ledger .yr {
+        width: 108px;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="signal-canvas" aria-hidden="true"></canvas>
-
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>kavierim</a>
-      <nav class="topnav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#window">Window</a>
-        <a href="#background">Background</a>
-        <a href="https://github.com/kavierim">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/kavierim/">LinkedIn ↗</a>
+  <div class="page">
+    <header>
+      <a class="site-id" href="#top">kavierim.github.io</a>
+      <nav aria-label="Primary">
+        <a href="https://github.com/kavierim">GitHub</a>
+        <a href="https://www.linkedin.com/in/kavierim/">LinkedIn</a>
+        <a href="https://medium.com/@kavierim">Medium</a>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero">
+      <div class="hero">
         <div>
-          <div class="eyebrow">Principal SoC Architect · Oulu / Kempele, Finland</div>
-          <h1>Kari Vierimaa<span class="handle">@kavierim · silicon, lab tools &amp; applied AI</span></h1>
-          <p class="lead">
-            Working on long-term <strong>ASIC/SoC architecture for 6G wireless platforms</strong> and
-            <strong>AI-driven design &amp; verification</strong> at Nokia. Outside work, I build
-            open-source <strong>SystemVerilog RTL</strong>, <strong>Rust/WASM USB lab instruments</strong>,
-            and practical AI tools that run straight in the browser, terminal, or CI.
+          <h1>Kari Vierimaa</h1>
+          <p class="role">Principal SoC Architect, Nokia · Kempele / Oulu, Finland</p>
+          <p class="intro">
+            I work on long-term SoC and ASIC architecture for 6G wireless platforms,
+            and on applying AI to hardware design and verification.
+            Earlier I co-founded Sarokal Test Systems Oy, acquired by Mentor Graphics / Siemens in 2018.
           </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://hotwire-lab.github.io/">HotWire Lab ↗</a>
-            <a class="btn" href="https://kavierim.github.io/colibri-sv/">SystemVerilog RTL ↗</a>
-            <a class="btn" href="https://github.com/kavierim">GitHub</a>
-            <a class="btn" href="https://www.linkedin.com/in/kavierim/">LinkedIn</a>
-          </div>
-          <div class="metrics" aria-label="Highlights">
-            <div class="metric"><strong>25+ yrs</strong><span>3G → 6G · SoC &amp; FPGA</span></div>
-            <div class="metric"><strong>Sarokal</strong><span>Co-founder · acq. 2018</span></div>
-            <div class="metric"><strong>127 TBs</strong><span>Open Verilator RTL</span></div>
-            <div class="metric"><strong>6 live</strong><span>Browser USB instruments</span></div>
-          </div>
+          <p class="motto">
+            “Some tasks are harder than others, and some need to fail fast enough that we still have time to succeed.”
+          </p>
         </div>
-        <div class="portrait-wrap">
-          <img class="portrait" src="assets/avatar.png" width="176" height="176" alt="Portrait of Kari Vierimaa">
-        </div>
-      </section>
-
-      <div class="sec-head" id="work">
-        <h2>Selected Work</h2>
-        <span>Verified, live, open source</span>
+        <img class="portrait" src="assets/avatar.png" width="210" height="210" alt="Portrait of Kari Vierimaa">
       </div>
 
-      <section class="bento">
-        <!-- HotWire Lab -->
-        <article class="card span-7">
-          <div class="card-top">
-            <h3>HotWire Lab</h3>
-            <span class="tag">Rust · WASM · ESP32</span>
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <div class="project-list">
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://hotwire-lab.github.io/">HotWire Lab</a></div>
+              <span class="project-meta">Rust · WASM · ESP32</span>
+            </div>
+            <div class="project-body">
+              <p>Browser-based USB lab instruments for XIAO ESP32-S3 and C6. No install, built-in Web Flasher, and an offline demo mode for each tool.</p>
+              <div class="inline-links">
+                <a href="https://hotwire-lab.github.io/bench/">Bench</a><span class="sep">·</span>
+                <a href="https://hotwire-lab.github.io/scope/">Scope</a><span class="sep">·</span>
+                <a href="https://hotwire-lab.github.io/logic/">Logic</a><span class="sep">·</span>
+                <a href="https://hotwire-lab.github.io/sdr/">SDR</a><span class="sep">·</span>
+                <a href="https://hotwire-lab.github.io/siggen/">SigGen</a><span class="sep">·</span>
+                <a href="https://hotwire-lab.github.io/serial/">Serial</a>
+              </div>
+            </div>
           </div>
-          <p>
-            Zero-install browser USB hardware instruments built with <strong>Rust + WebAssembly (Leptos)</strong>
-            for XIAO ESP32-S3 &amp; C6. Web Serial / WebUSB, built-in Web Flasher, and 1-click offline demo mode.
-          </p>
-          <div class="chips">
-            <a class="chip" href="https://hotwire-lab.github.io/bench/">Bench ↗</a>
-            <a class="chip" href="https://hotwire-lab.github.io/scope/">Scope ↗</a>
-            <a class="chip" href="https://hotwire-lab.github.io/logic/">Logic ↗</a>
-            <a class="chip" href="https://hotwire-lab.github.io/sdr/">SDR ↗</a>
-            <a class="chip" href="https://hotwire-lab.github.io/siggen/">SigGen ↗</a>
-            <a class="chip" href="https://hotwire-lab.github.io/serial/">Serial ↗</a>
+
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://kavierim.github.io/colibri-sv/">colibri-sv</a></div>
+              <span class="project-meta">SystemVerilog · CERN-OHL-W</span>
+            </div>
+            <div class="project-body">
+              <p>Unofficial SystemVerilog port of CERN’s <code>colibri</code> VHDL library (Avalon-ST and AXI-Stream packet blocks). 99 Verilator testbenches, Yosys ASIC smoke, 4 SymbiYosys formal proofs, Lattice ECP5 PPA, and a <code>cocotb</code> example.</p>
+              <div class="inline-links">
+                <a href="https://kavierim.github.io/colibri-sv/">Docs</a><span class="sep">·</span>
+                <a href="https://github.com/kavierim/colibri-sv">GitHub</a>
+              </div>
+            </div>
           </div>
-        </article>
 
-        <!-- Applied AI & Tooling -->
-        <article class="card span-5">
-          <div class="card-top">
-            <h3>Applied AI &amp; Tooling</h3>
-            <span class="tag tag-amber">LLMs · MCP · Audio</span>
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://kavierim.github.io/poc-sv/">poc-sv</a></div>
+              <span class="project-meta">SystemVerilog · Apache-2.0</span>
+            </div>
+            <div class="project-body">
+              <p>Unofficial SystemVerilog port of VHDL/PoC v3.1.1 (AXI4, AXI4-Lite, AXI4-Stream, FIFOs, synchronizers, OCRAM). 28 Verilator testbenches, Yosys smoke, 3 SymbiYosys proofs, ECP5 PPA, and a <code>cocotb</code> example.</p>
+              <div class="inline-links">
+                <a href="https://kavierim.github.io/poc-sv/">Docs</a><span class="sep">·</span>
+                <a href="https://github.com/kavierim/poc-sv">GitHub</a>
+              </div>
+            </div>
           </div>
-          <p>
-            Automated media pipelines, agent memory servers, and reproducible companion code.
-          </p>
-          <div class="chips">
-            <a class="chip" href="https://kavierim.github.io/ai-podcast/">ai-podcast (FI) ↗</a>
-            <a class="chip" href="https://github.com/kavierim/MCP_LTM_Server">MCP_LTM_Server ↗</a>
-            <a class="chip" href="https://github.com/kavierim/Infinity_AudioBook">Infinity_AudioBook ↗</a>
-            <a class="chip" href="https://github.com/kavierim/Medium">Transformers code ↗</a>
+
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://kavierim.github.io/ai-podcast/">ai-podcast</a></div>
+              <span class="project-meta">FI · Gemini · Actions</span>
+            </div>
+            <div class="project-body">
+              <p>Automated Finnish AI news podcast, generated and published twice daily via GitHub Actions.</p>
+            </div>
           </div>
-        </article>
 
-        <!-- SystemVerilog RTL -->
-        <article class="card span-12">
-          <div class="card-top">
-            <h3>Open-Source SystemVerilog RTL &amp; Formal Verification</h3>
-            <span class="tag">Verilator · Yosys · SymbiYosys · ECP5</span>
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://github.com/kavierim/MCP_LTM_Server">MCP_LTM_Server</a></div>
+              <span class="project-meta">Python · MCP</span>
+            </div>
+            <div class="project-body">
+              <p>Networked long-term memory server for LLMs over HTTP/SSE. Companion experiments include <a href="https://github.com/kavierim/Infinity_AudioBook" style="color:var(--accent);border-bottom:1px solid rgba(30,75,82,.28);">Infinity_AudioBook</a> and the Python notebooks for <a href="https://github.com/kavierim/Medium" style="color:var(--accent);border-bottom:1px solid rgba(30,75,82,.28);">Transformers Unleashed</a>.</p>
+            </div>
           </div>
-          <p>
-            Modern, free-EDA-friendly SystemVerilog ports with self-checking regressions, Yosys generic ASIC smoke checks,
-            k-induction formal proofs, registered OOC Lattice ECP5 PPA numbers, <code>cocotb</code> examples, and SysML v2 models.
-          </p>
-          <div class="sublist">
-            <a class="subitem" href="https://kavierim.github.io/colibri-sv/">
-              <div class="t"><span>colibri-sv</span><span>99 TB · 4 formal ↗</span></div>
-              <div class="d">Unofficial SystemVerilog port of CERN <code>colibri</code> (<code>9bbe453</code>). Avalon-ST / AXI-Stream packet blocks, CERN-OHL-W-2.0.</div>
-            </a>
-            <a class="subitem" href="https://kavierim.github.io/poc-sv/">
-              <div class="t"><span>poc-sv</span><span>28 TB · 3 formal ↗</span></div>
-              <div class="d">Unofficial SystemVerilog port of VHDL/PoC <code>v3.1.1</code>. AXI4, AXI4-Lite, AXI4-Stream, FIFOs, synchronizers &amp; OCRAM, Apache-2.0.</div>
-            </a>
+
+          <div class="project">
+            <div>
+              <div class="project-name"><a href="https://kavierim.github.io/viikkokalenteri/">Viikkokalenteri</a></div>
+              <span class="project-meta">FI · Web app</span>
+            </div>
+            <div class="project-body">
+              <p>A plain Finnish weekly calendar with ISO weeks, name days, holidays, local weather, sun, and moon phases.</p>
+            </div>
           </div>
-        </article>
-      </section>
-
-      <div class="sec-head" id="window">
-        <h2>Window &amp; Communities</h2>
-        <span>Direct links across projects, writing &amp; clubs</span>
-      </div>
-
-      <section class="window-grid">
-        <a class="win-link" href="https://medium.com/@kavierim">
-          <div class="name">Medium <span>↗</span></div>
-          <div class="host">medium.com/@kavierim</div>
-          <div class="desc">Transformers From Scratch, Unleashed &amp; engineering notes.</div>
-        </a>
-        <a class="win-link" href="https://arcai.fi">
-          <div class="name">Arctic AI ry <span>↗</span></div>
-          <div class="host">arcai.fi</div>
-          <div class="desc">AI association site, brand guide &amp; design system.</div>
-        </a>
-        <a class="win-link" href="https://kavierim.github.io/viikkokalenteri/">
-          <div class="name">Viikkokalenteri <span>↗</span></div>
-          <div class="host">FI · Live web app</div>
-          <div class="desc">Finnish weekly calendar with weather, sun &amp; moon phases.</div>
-        </a>
-        <a class="win-link" href="https://suuretseikkailijat.com">
-          <div class="name">Suuret Seikkailijat <span>↗</span></div>
-          <div class="host">FI · suuretseikkailijat.com</div>
-          <div class="desc">Oulu rogaining &amp; Pimiä adventure event site.</div>
-        </a>
-      </section>
-
-      <div class="sec-head" id="background">
-        <h2>Career Arc &amp; Advisory</h2>
-        <span>Startup-minded execution across silicon, wireless &amp; R&amp;D</span>
-      </div>
-
-      <section class="timeline" aria-label="Career timeline">
-        <div class="tl-item now">
-          <div class="tl-yr">2023 – Present</div>
-          <div class="tl-role">Principal SoC Architect</div>
-          <div class="tl-org">Nokia · 6G &amp; AI-driven SoC</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">2018 – 2023</div>
-          <div class="tl-role">Systems Architect</div>
-          <div class="tl-org">Mentor / Siemens EDA</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">2013 – 2018</div>
-          <div class="tl-role">CTO &amp; Co-founder</div>
-          <div class="tl-org">Sarokal Test Systems Oy</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">2005 – 2013</div>
-          <div class="tl-role">Senior Specialist</div>
-          <div class="tl-org">Sarokal Solutions · Darepro</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">1999 – 2005</div>
-          <div class="tl-role">Design Engineer</div>
-          <div class="tl-org">Nokia · WCDMA &amp; FPGA</div>
         </div>
       </section>
 
-      <p style="margin: 0.9rem 0 0; font-size: 0.84rem; color: var(--muted);">
-        Also <strong style="color:var(--text);font-weight:500;">Start-up Investor</strong> at
-        <a href="https://kielo.com/" style="color:var(--accent);">Kielo Growth</a> (2021–),
-        <strong style="color:var(--text);font-weight:500;">Advisor &amp; Investor</strong> at
-        <a href="https://iprotoxi.fi/" style="color:var(--accent);">iProtoxi Oy</a> (2020–),
-        and outside the terminal: MTB, orienteering, trail running, and packrafting.
-      </p>
+      <section id="elsewhere">
+        <div class="cols">
+          <div>
+            <h2>Writing &amp; clubs</h2>
+            <ul class="plain-list">
+              <li><a href="https://medium.com/@kavierim">Medium</a> — <em>Transformers From Scratch</em> &amp; technical notes</li>
+              <li><a href="https://arcai.fi">Arctic AI Association ry</a> — association site &amp; brand guide</li>
+              <li><a href="https://suuretseikkailijat.com">Suuret Seikkailijat ry</a> — Oulu rogaining &amp; Pimiä (FI)</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Advisory &amp; outside work</h2>
+            <ul class="plain-list">
+              <li><a href="https://kielo.com/">Kielo Growth</a> — start-up investor (2021–)</li>
+              <li><a href="https://iprotoxi.fi/">iProtoxi Oy</a> — advisor &amp; investor (2020–)</li>
+              <li>MTB, orienteering, trail running, and packrafting</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Background</h2>
+        <table class="ledger">
+          <tr class="current">
+            <td class="yr">2023 – now</td>
+            <td><span class="what">Principal SoC Architect</span><span class="org"> · Nokia (6G &amp; AI-driven SoC)</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2021 – 2023</td>
+            <td><span class="what">Systems Architect</span><span class="org"> · Siemens EDA</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2018 – 2021</td>
+            <td><span class="what">Systems Architect</span><span class="org"> · Mentor Graphics</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2013 – 2018</td>
+            <td><span class="what">CTO &amp; Co-founder</span><span class="org"> · Sarokal Test Systems Oy (acquired 2018)</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2011 – 2013</td>
+            <td><span class="what">Senior Specialist</span><span class="org"> · Sarokal Solutions</span></td>
+          </tr>
+          <tr>
+            <td class="yr">2005 – 2011</td>
+            <td><span class="what">Specialist</span><span class="org"> · Darepro Ltd.</span></td>
+          </tr>
+          <tr>
+            <td class="yr">1999 – 2005</td>
+            <td><span class="what">Design Engineer</span><span class="org"> · Nokia (WCDMA &amp; FPGA)</span></td>
+          </tr>
+        </table>
+      </section>
     </main>
 
     <footer>
-      <div>© 2026 Kari Vierimaa · Kempele, Finland · <a href="llms.txt" style="color:var(--muted);">llms.txt</a></div>
-      <div class="socials">
+      <div>Kari Vierimaa · Kempele, Finland · <a href="llms.txt">llms.txt</a></div>
+      <div class="footer-links">
         <a href="https://github.com/kavierim">GitHub</a>
         <a href="https://www.linkedin.com/in/kavierim/">LinkedIn</a>
         <a href="https://x.com/kavierim">X</a>
@@ -719,55 +562,5 @@
       </div>
     </footer>
   </div>
-
-  <script>
-    // Subtle oscilloscope + contour trace matching the portrait palette.
-    (() => {
-      const canvas = document.getElementById('signal-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let w = 0, h = 0, dpr = 1, t = 0;
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function drawWave(yBase, amp, freq, phase, color, width, harmonic) {
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 6) {
-          const k = x * freq;
-          const env = 0.55 + 0.45 * Math.sin(x * 0.0028 + phase * 0.35);
-          const y = yBase + Math.sin(k + phase) * amp * env + Math.sin(k * 2.1 - phase * 0.7) * harmonic;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = color;
-        ctx.lineWidth = width;
-        ctx.stroke();
-      }
-
-      function frame() {
-        ctx.clearRect(0, 0, w, h);
-        // Upper topographic/scope traces
-        drawWave(h * 0.24, 24, 0.0068, t * 0.55, 'rgba(86, 194, 214, 0.20)', 1.4, 7);
-        drawWave(h * 0.26, 15, 0.0110, -t * 0.38 + 1.4, 'rgba(226, 155, 98, 0.14)', 1.0, 4);
-        drawWave(h * 0.29, 32, 0.0042, t * 0.20 + 2.6, 'rgba(148, 179, 200, 0.08)', 1.0, 10);
-        if (!reduceMotion) {
-          t += 0.016;
-          requestAnimationFrame(frame);
-        }
-      }
-
-      resize();
-      window.addEventListener('resize', () => { resize(); if (reduceMotion) frame(); });
-      frame();
-    })();
-  </script>
 </body>
 </html>
