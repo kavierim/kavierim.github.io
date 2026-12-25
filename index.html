@@ -143,17 +143,16 @@
       grid-template-columns: minmax(0, 1fr) 210px;
       gap: 2.5rem;
       align-items: center;
-      padding: 3.2rem 0 2.8rem;
-      border-bottom: 1px solid var(--rule);
+      padding: 2.6rem 0 1.2rem;
     }
 
     h1 {
       margin: 0 0 0.45rem;
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 5.2vw, 3.35rem);
+      font-family: var(--mono);
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
       font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
     }
 
     .role {
@@ -317,6 +316,137 @@
       border-bottom-color: var(--accent);
     }
 
+    /* FIG. 01 — SoC NoC & AXI-Stream timing plate */
+    .soc-fig {
+      padding: 1.35rem 0 0.1rem;
+    }
+
+    .fig-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    .fig-title {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .fig-controls {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .fig-stat {
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fig-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(30, 75, 82, 0.3);
+      padding: 0 0 1px;
+      cursor: pointer;
+    }
+
+    .fig-btn:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .fig-btn.active {
+      color: var(--rust);
+      border-bottom-color: var(--rust);
+    }
+
+    .soc-node {
+      cursor: pointer;
+    }
+
+    .soc-node:focus {
+      outline: none;
+    }
+
+    .soc-node:focus-visible rect {
+      stroke-dasharray: 3, 2;
+    }
+
+    .fig-plate {
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.48rem 0 0.42rem;
+    }
+
+    .soc-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 0.45rem 1.2rem;
+      align-items: center;
+    }
+
+    .soc-svg {
+      width: 100%;
+      height: auto;
+      max-height: 52px;
+      display: block;
+      overflow: visible;
+    }
+
+    .util-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .util-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    #util-canvas {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    .wave-wrap {
+      margin-top: 0.42rem;
+      padding-top: 0.36rem;
+      border-top: 1px dashed rgba(23, 27, 30, 0.14);
+    }
+
+    #wave-canvas {
+      width: 100%;
+      height: 60px;
+      display: block;
+    }
+
+    .fig-caption {
+      margin: 0.42rem 0 0;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .fig-caption strong {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
     .podcast-item {
       display: flex;
       flex-direction: column;
@@ -471,6 +601,10 @@
         grid-template-columns: 1fr;
       }
 
+      .soc-top {
+        grid-template-columns: 1fr;
+      }
+
       .ledger .yr {
         width: 108px;
       }
@@ -505,6 +639,70 @@
         </div>
         <img class="portrait" src="assets/avatar.png?v=2" width="210" height="210" alt="Portrait of Kari Vierimaa">
       </div>
+
+      <section id="soc" class="soc-fig" aria-label="Interactive SoC block diagram and system-level timeline">
+        <div class="fig-bar">
+          <span class="fig-title">Fig. 01 — SoC activity &amp; <span id="fig-scope">NoC view</span></span>
+          <div class="fig-controls">
+            <span id="fig-stat" class="fig-stat">util 0% · q 0%</span>
+            <button id="btn-steady" class="fig-btn active" type="button">Steady</button>
+            <button id="btn-burst" class="fig-btn" type="button">Burst</button>
+          </div>
+        </div>
+        <div id="fig-plate" class="fig-plate">
+          <div class="soc-top">
+            <svg id="soc-svg" class="soc-svg" viewBox="0 0 420 50" role="img" aria-label="Simplified SoC block diagram: Core, NoC, and Accelerator">
+              <!-- Bus wires -->
+              <g id="bus-wires" fill="none" stroke="rgba(23,27,30,0.32)" stroke-width="1.1">
+                <path id="w-core-noc" d="M 102 25 H 168"/>
+                <path id="w-noc-acc" d="M 252 25 H 318"/>
+              </g>
+              <!-- Subtle directional rails -->
+              <g fill="none" stroke="rgba(30,75,82,0.16)" stroke-width="0.7" stroke-dasharray="2,3">
+                <path d="M 102 19 H 168"/>
+                <path d="M 252 19 H 318"/>
+                <path d="M 102 31 H 168"/>
+                <path d="M 252 31 H 318"/>
+              </g>
+              <!-- Packet layer -->
+              <g id="pkt-layer"></g>
+              <!-- Clickable blocks -->
+              <g font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" dominant-baseline="central">
+                <g id="grp-core" class="soc-node" role="button" tabindex="0" aria-label="Inspect Core timeline">
+                  <rect id="n-core" x="8" y="10" width="94" height="30" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <text id="t-core" x="55" y="25" fill="#171b1e">Core</text>
+                </g>
+
+                <g id="grp-noc" class="soc-node" role="button" tabindex="0" aria-label="Inspect NoC timeline">
+                  <rect id="n-noc" x="168" y="10" width="84" height="30" rx="2" fill="rgba(30,75,82,0.08)" stroke="#1e4b52" stroke-width="1.5"/>
+                  <text id="t-noc" x="210" y="25" fill="#1e4b52" font-weight="500">NoC</text>
+                </g>
+
+                <g id="grp-acc" class="soc-node" role="button" tabindex="0" aria-label="Inspect Accelerator timeline">
+                  <rect id="n-acc" x="318" y="10" width="94" height="30" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <text id="t-acc" x="365" y="25" fill="#171b1e">Accelerator</text>
+                </g>
+              </g>
+            </svg>
+            <div class="util-wrap">
+              <div class="util-label">
+                <span id="util-title">NoC UTILIZATION</span>
+                <span id="util-now">0%</span>
+              </div>
+              <canvas id="util-canvas" aria-label="Live utilization sparkline"></canvas>
+            </div>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="wave-canvas" aria-label="Live system-level activity timeline"></canvas>
+          </div>
+        </div>
+        <p class="fig-caption">
+          Click <strong>Core</strong>, <strong>NoC</strong>, or <strong>Accelerator</strong> to switch the system-level view; toggle <strong>Burst</strong> to raise load.
+        </p>
+        <p class="fig-caption" style="margin-top: 0.35rem;">
+          <strong>2027 focus:</strong> exploring <em>SysML v2</em> system models paired with AI agents for SoC architecture and verification.
+        </p>
+      </section>
 
       <section id="podcast" class="podcast-strip">
         <div class="podcast-head-row">
@@ -852,6 +1050,450 @@
           render(data);
         })
         .catch(() => {});
+    })();
+
+    // FIG. 01 — Interactive SoC (Core / NoC / Accelerator) with switchable system-level timeline.
+    (() => {
+      const svg = document.getElementById('soc-svg');
+      const pktLayer = document.getElementById('pkt-layer');
+      const utilCanvas = document.getElementById('util-canvas');
+      const waveCanvas = document.getElementById('wave-canvas');
+      const statEl = document.getElementById('fig-stat');
+      const scopeEl = document.getElementById('fig-scope');
+      const utilTitleEl = document.getElementById('util-title');
+      const utilNowEl = document.getElementById('util-now');
+      const btnSteady = document.getElementById('btn-steady');
+      const btnBurst = document.getElementById('btn-burst');
+      if (!svg || !pktLayer || !utilCanvas || !waveCanvas) return;
+
+      const uctx = utilCanvas.getContext('2d');
+      const wctx = waveCanvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const groups = {
+        core: document.getElementById('grp-core'),
+        noc: document.getElementById('grp-noc'),
+        acc: document.getElementById('grp-acc'),
+      };
+      const nodes = {
+        core: document.getElementById('n-core'),
+        noc: document.getElementById('n-noc'),
+        acc: document.getElementById('n-acc'),
+      };
+      const texts = {
+        core: document.getElementById('t-core'),
+        noc: document.getElementById('t-noc'),
+        acc: document.getElementById('t-acc'),
+      };
+      const colors = { rd: '#1e4b52', wr: '#9b522c' };
+
+      const VIEW_META = {
+        core: { scope: 'Core view', utilTitle: 'CORE ACTIVITY' },
+        noc: { scope: 'NoC view', utilTitle: 'NoC UTILIZATION' },
+        acc: { scope: 'Accelerator view', utilTitle: 'ACCELERATOR LOAD' },
+      };
+
+      const LEN = 18;
+      const UTIL_LEN = 48;
+      const sim = {
+        core: { irq: [], ctrl: [], state: [], mem: [], util: [] },
+        noc: { req: [], rsp: [], txn: [], q: [], warn: [], util: [] },
+        acc: { job: [], dma: [], stage: [], load: [], util: [] },
+      };
+      let selected = 'noc';
+      let mode = 'steady';
+      let burstLeft = 0;
+      let corePhase = 0;
+      let accPhase = 0;
+      let qLevel = 0.2;
+      let packets = [];
+      let tickAcc = 0;
+      let lastTs = 0;
+      let raf = 0;
+      const nodeFlash = { core: 0, noc: 0, acc: 0 };
+
+      function pushCap(arr, val, maxLen = LEN) {
+        arr.push(val);
+        if (arr.length > maxLen) arr.shift();
+      }
+
+      function spawnPacket(dir, kind) {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('r', kind === 'wr' ? '2.8' : '2.4');
+        dot.setAttribute('fill', colors[kind]);
+        pktLayer.appendChild(dot);
+        packets.push({ dir, kind, stage: 0, t: 0, speed: 1.7 + Math.random() * 0.4, el: dot });
+        nodeFlash[dir > 0 ? 'core' : 'acc'] = 1;
+      }
+
+      function stepCycle(spawnVisual = true) {
+        const bursting = mode === 'burst' || burstLeft > 0;
+        if (burstLeft > 0) burstLeft--;
+
+        // --- Core system state machine ---
+        const coreSeq = ['IDLE', 'CFG', 'ISSUE', 'ISSUE', 'POLL', 'SYNC', 'IDLE'];
+        const cState = bursting && Math.random() < 0.65 ? (Math.random() < 0.5 ? 'ISSUE' : 'CFG') : coreSeq[corePhase++ % coreSeq.length];
+        const cIrq = (cState === 'SYNC' && Math.random() < 0.6) || (bursting && Math.random() < 0.18) ? 1 : 0;
+        const cCtrl = (cState === 'CFG' || cState === 'ISSUE') ? 1 : 0;
+        const cMem = cState === 'IDLE' ? (Math.random() < 0.2 ? 0.35 : 0.08) : (cState === 'ISSUE' ? 0.85 : 0.55);
+        pushCap(sim.core.irq, cIrq);
+        pushCap(sim.core.ctrl, cCtrl);
+        pushCap(sim.core.state, cState);
+        pushCap(sim.core.mem, cMem);
+        const cUtil = Math.min(0.96, (cState === 'IDLE' ? 0.18 : cState === 'POLL' ? 0.42 : 0.72) + (bursting ? 0.18 : 0) + (Math.random() - 0.5) * 0.08);
+        pushCap(sim.core.util, cUtil, UTIL_LEN);
+
+        // --- Accelerator system state machine ---
+        const accSeq = ['IDLE', 'LOAD', 'RUN', 'RUN', 'RUN', 'STORE', 'IDLE'];
+        const aStage = bursting && Math.random() < 0.72 ? (['LOAD', 'RUN', 'RUN', 'STORE'][Math.floor(Math.random() * 4)]) : accSeq[accPhase++ % accSeq.length];
+        const aJob = aStage !== 'IDLE' ? 1 : 0;
+        const aDma = (aStage === 'LOAD' || aStage === 'STORE') ? 1 : (bursting && aStage === 'RUN' && Math.random() < 0.35 ? 1 : 0);
+        const aLoad = aStage === 'RUN' ? (bursting ? 0.92 : 0.78) : (aStage === 'LOAD' || aStage === 'STORE' ? 0.52 : 0.08);
+        pushCap(sim.acc.job, aJob);
+        pushCap(sim.acc.dma, aDma);
+        pushCap(sim.acc.stage, aStage);
+        pushCap(sim.acc.load, aLoad);
+        pushCap(sim.acc.util, Math.min(0.98, Math.max(0.06, aLoad + (Math.random() - 0.5) * 0.06)), UTIL_LEN);
+
+        // --- NoC system traffic & queue load ---
+        const req = (cCtrl || aDma || Math.random() < (bursting ? 0.8 : 0.35)) ? 1 : 0;
+        const congested = qLevel > 0.68 || (bursting && req && Math.random() < 0.32);
+        const rsp = (!congested && Math.random() < (bursting ? 0.78 : 0.48)) ? 1 : 0;
+        const deltaQ = (req ? 0.14 : -0.10) + (rsp ? -0.11 : 0.06) + (bursting ? 0.06 : -0.02);
+        qLevel = Math.min(0.96, Math.max(0.08, qLevel + deltaQ));
+
+        let txn = '';
+        if (congested && req) txn = 'WAIT';
+        else if (bursting && req) txn = 'BST';
+        else if (req && rsp) txn = 'RD/WR';
+        else if (req) txn = 'WR';
+        else if (rsp) txn = 'RD';
+
+        pushCap(sim.noc.req, req);
+        pushCap(sim.noc.rsp, rsp);
+        pushCap(sim.noc.txn, txn);
+        pushCap(sim.noc.q, qLevel);
+        pushCap(sim.noc.warn, congested && req ? 1 : 0);
+        const nUtil = Math.min(0.98, Math.max(0.08, (req * 0.42 + rsp * 0.30 + qLevel * 0.28) + (Math.random() - 0.5) * 0.04));
+        pushCap(sim.noc.util, nUtil, UTIL_LEN);
+
+        if (spawnVisual && (req || rsp)) {
+          const dir = req && !rsp ? 1 : (!req && rsp ? -1 : (Math.random() < 0.58 ? 1 : -1));
+          spawnPacket(dir, bursting || congested ? 'wr' : 'rd');
+        }
+
+        updateReadout();
+      }
+
+      function updateReadout() {
+        if (!statEl || !utilNowEl || !scopeEl || !utilTitleEl) return;
+        scopeEl.textContent = VIEW_META[selected].scope;
+        utilTitleEl.textContent = VIEW_META[selected].utilTitle;
+        const activeUtil = sim[selected].util;
+        const uPct = Math.round((activeUtil[activeUtil.length - 1] || 0) * 100);
+        utilNowEl.textContent = `${uPct}%`;
+        if (selected === 'noc') {
+          statEl.textContent = `util ${uPct}% · q ${Math.round(qLevel * 100)}%`;
+        } else if (selected === 'core') {
+          const last = sim.core.state[sim.core.state.length - 1] || 'IDLE';
+          statEl.textContent = `${last.toLowerCase()} · ${uPct}%`;
+        } else {
+          const last = sim.acc.stage[sim.acc.stage.length - 1] || 'IDLE';
+          statEl.textContent = `${last.toLowerCase()} · ${uPct}%`;
+        }
+      }
+
+      function applyNodeStyles() {
+        const bursting = mode === 'burst' || burstLeft > 0;
+        const accent = bursting ? '#9b522c' : '#1e4b52';
+        for (const k of ['core', 'noc', 'acc']) {
+          const isSel = selected === k;
+          const isFlash = nodeFlash[k] > 0.1;
+          nodes[k].setAttribute('fill', isSel ? (bursting ? 'rgba(155,82,44,0.09)' : 'rgba(30,75,82,0.09)') : '#f5f2eb');
+          nodes[k].setAttribute('stroke', isSel || isFlash ? accent : 'rgba(23,27,30,0.44)');
+          nodes[k].setAttribute('stroke-width', isSel ? '1.6' : (isFlash ? '1.3' : '1'));
+          texts[k].setAttribute('fill', isSel ? accent : '#171b1e');
+          texts[k].setAttribute('font-weight', isSel ? '500' : '400');
+        }
+      }
+
+      function seed() {
+        for (let i = 0; i < UTIL_LEN; i++) {
+          sim.core.util.push(0.32 + 0.12 * Math.sin(i * 0.25));
+          sim.noc.util.push(0.28 + 0.14 * Math.sin(i * 0.35));
+          sim.acc.util.push(0.38 + 0.22 * Math.sin(i * 0.2 + 0.8));
+        }
+        for (let i = 0; i < LEN; i++) stepCycle(false);
+      }
+
+      function resizeCanvas(c, cssH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cssW = c.clientWidth || 300;
+        if (c.width !== Math.round(cssW * dpr) || c.height !== Math.round(cssH * dpr)) {
+          c.width = Math.round(cssW * dpr);
+          c.height = Math.round(cssH * dpr);
+        }
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: cssW, h: cssH };
+      }
+
+      function drawUtil() {
+        const { w, h } = resizeCanvas(utilCanvas, 44);
+        uctx.clearRect(0, 0, w, h);
+        const hist = sim[selected].util;
+        const bursting = mode === 'burst' || burstLeft > 0;
+        const stroke = bursting ? '#9b522c' : '#1e4b52';
+
+        uctx.strokeStyle = 'rgba(23, 27, 30, 0.09)';
+        uctx.lineWidth = 0.75;
+        for (const f of [0.25, 0.5, 0.75]) {
+          const y = h - 3 - f * (h - 6);
+          uctx.beginPath();
+          uctx.moveTo(0, y);
+          uctx.lineTo(w, y);
+          uctx.stroke();
+        }
+
+        const stepX = w / (hist.length - 1);
+        uctx.beginPath();
+        hist.forEach((v, i) => {
+          const x = i * stepX;
+          const y = h - 3 - v * (h - 6);
+          if (i === 0) uctx.moveTo(x, y);
+          else uctx.lineTo(x, y);
+        });
+        uctx.strokeStyle = stroke;
+        uctx.lineWidth = 1.3;
+        uctx.stroke();
+
+        uctx.lineTo(w, h - 3);
+        uctx.lineTo(0, h - 3);
+        uctx.closePath();
+        uctx.fillStyle = bursting ? 'rgba(155, 82, 44, 0.09)' : 'rgba(30, 75, 82, 0.08)';
+        uctx.fill();
+
+        const lastY = h - 3 - hist[hist.length - 1] * (h - 6);
+        uctx.beginPath();
+        uctx.arc(w - 2, lastY, 2, 0, Math.PI * 2);
+        uctx.fillStyle = stroke;
+        uctx.fill();
+      }
+
+      function drawWave() {
+        const { w, h } = resizeCanvas(waveCanvas, 60);
+        wctx.clearRect(0, 0, w, h);
+
+        const labelW = 48;
+        const plotW = w - labelW - 4;
+        const cw = plotW / LEN;
+
+        const views = {
+          core: [
+            { kind: 'bit', name: 'IRQ', arr: sim.core.irq, y: 4, rh: 8, color: '#9b522c' },
+            { kind: 'bit', name: 'CTRL', arr: sim.core.ctrl, y: 17, rh: 8, color: '#1e4b52' },
+            { kind: 'cap', name: 'STATE', arr: sim.core.state, y: 30, rh: 12 },
+            { kind: 'bar', name: 'MEM', arr: sim.core.mem, y: 47, rh: 9, color: 'rgba(30, 75, 82, 0.45)' },
+          ],
+          noc: [
+            { kind: 'bit', name: 'REQ', arr: sim.noc.req, y: 4, rh: 8, color: '#1e4b52' },
+            { kind: 'bit', name: 'RSP', arr: sim.noc.rsp, y: 17, rh: 8, color: '#9b522c' },
+            { kind: 'cap', name: 'TXN', arr: sim.noc.txn, y: 30, rh: 12, warn: sim.noc.warn },
+            { kind: 'bar', name: 'QUEUE', arr: sim.noc.q, y: 47, rh: 9, warn: sim.noc.warn },
+          ],
+          acc: [
+            { kind: 'bit', name: 'JOB', arr: sim.acc.job, y: 4, rh: 8, color: '#1e4b52' },
+            { kind: 'bit', name: 'DMA', arr: sim.acc.dma, y: 17, rh: 8, color: '#9b522c' },
+            { kind: 'cap', name: 'STAGE', arr: sim.acc.stage, y: 30, rh: 12 },
+            { kind: 'bar', name: 'LOAD', arr: sim.acc.load, y: 47, rh: 9, color: 'rgba(155, 82, 44, 0.45)' },
+          ],
+        };
+
+        const rows = views[selected];
+
+        // Vertical time-slot grid & congestion shading (NoC view)
+        for (let i = 0; i < LEN; i++) {
+          const x = labelW + i * cw;
+          if (selected === 'noc' && sim.noc.warn[i]) {
+            wctx.fillStyle = 'rgba(155, 82, 44, 0.08)';
+            wctx.fillRect(x, 2, cw, h - 4);
+          }
+          wctx.strokeStyle = 'rgba(23, 27, 30, 0.08)';
+          wctx.lineWidth = 0.7;
+          wctx.setLineDash([2, 2]);
+          wctx.beginPath();
+          wctx.moveTo(x, 2);
+          wctx.lineTo(x, h - 2);
+          wctx.stroke();
+        }
+        wctx.setLineDash([]);
+
+        wctx.font = '9px "IBM Plex Mono", monospace';
+        wctx.textBaseline = 'middle';
+        wctx.textAlign = 'left';
+        wctx.fillStyle = '#434c52';
+        rows.forEach(r => wctx.fillText(r.name, 0, r.y + r.rh / 2));
+
+        for (const r of rows) {
+          if (r.kind === 'bit') {
+            wctx.strokeStyle = r.color;
+            wctx.lineWidth = 1.2;
+            wctx.beginPath();
+            const yHi = r.y, yLo = r.y + r.rh;
+            let prev = r.arr[0] ? yHi : yLo;
+            wctx.moveTo(labelW, prev);
+            for (let i = 0; i < r.arr.length; i++) {
+              const x = labelW + i * cw;
+              const y = r.arr[i] ? yHi : yLo;
+              if (i > 0 && y !== prev) wctx.lineTo(x, y);
+              wctx.lineTo(x + cw, y);
+              prev = y;
+            }
+            wctx.stroke();
+          } else if (r.kind === 'cap') {
+            const ry = r.y, rh = r.rh;
+            const slant = Math.min(3.5, cw * 0.14);
+            wctx.font = '7.8px "IBM Plex Mono", monospace';
+            wctx.textAlign = 'center';
+            for (let i = 0; i < r.arr.length; i++) {
+              const lbl = r.arr[i];
+              const x = labelW + i * cw;
+              if (!lbl || lbl === 'IDLE') {
+                wctx.strokeStyle = 'rgba(23, 27, 30, 0.22)';
+                wctx.lineWidth = 1;
+                wctx.beginPath();
+                wctx.moveTo(x, ry + rh / 2);
+                wctx.lineTo(x + cw, ry + rh / 2);
+                wctx.stroke();
+                continue;
+              }
+              const isWarm = lbl === 'WAIT' || lbl === 'BST' || lbl === 'CFG' || lbl === 'STORE' || (r.warn && r.warn[i]);
+              wctx.beginPath();
+              wctx.moveTo(x + slant, ry);
+              wctx.lineTo(x + cw - slant, ry);
+              wctx.lineTo(x + cw, ry + rh / 2);
+              wctx.lineTo(x + cw - slant, ry + rh);
+              wctx.lineTo(x + slant, ry + rh);
+              wctx.lineTo(x, ry + rh / 2);
+              wctx.closePath();
+              wctx.fillStyle = isWarm ? 'rgba(155, 82, 44, 0.12)' : 'rgba(30, 75, 82, 0.09)';
+              wctx.fill();
+              wctx.strokeStyle = isWarm ? '#9b522c' : '#1e4b52';
+              wctx.lineWidth = 1;
+              wctx.stroke();
+              if (cw >= 28) {
+                wctx.fillStyle = '#171b1e';
+                wctx.fillText(lbl, x + cw / 2, ry + rh / 2 + 0.5);
+              }
+            }
+            wctx.textAlign = 'left';
+          } else if (r.kind === 'bar') {
+            for (let i = 0; i < r.arr.length; i++) {
+              const val = r.arr[i];
+              const x = labelW + i * cw + 2;
+              const bw = Math.max(2, cw - 4);
+              const bh = Math.max(1.5, val * r.rh);
+              const warm = r.warn ? (r.warn[i] || val > 0.68) : (r.color && r.color.includes('155'));
+              wctx.fillStyle = warm ? 'rgba(155, 82, 44, 0.45)' : 'rgba(30, 75, 82, 0.42)';
+              wctx.fillRect(x, r.y + r.rh - bh, bw, bh);
+            }
+          }
+        }
+      }
+
+      function updatePackets(dt) {
+        const next = [];
+        for (const p of packets) {
+          p.t += dt * p.speed;
+          if (p.t >= 1) {
+            if (p.stage === 0) {
+              p.stage = 1;
+              p.t = 0;
+              nodeFlash.noc = 0.8;
+            } else {
+              nodeFlash[p.dir > 0 ? 'acc' : 'core'] = 0.9;
+              p.el.remove();
+              continue;
+            }
+          }
+          const y = p.dir > 0 ? 19 : 31;
+          const x = p.dir > 0
+            ? (p.stage === 0 ? 102 + p.t * 66 : 252 + p.t * 66)
+            : (p.stage === 0 ? 318 - p.t * 66 : 168 - p.t * 66);
+          p.el.setAttribute('cx', x.toFixed(1));
+          p.el.setAttribute('cy', y);
+          next.push(p);
+        }
+        packets = next;
+
+        for (const k of ['core', 'noc', 'acc']) {
+          nodeFlash[k] = Math.max(0, nodeFlash[k] - dt * 2.8);
+        }
+        applyNodeStyles();
+      }
+
+      function loop(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        tickAcc += dt;
+        const cycleSec = mode === 'burst' || burstLeft > 0 ? 0.36 : 0.65;
+        if (tickAcc >= cycleSec) {
+          tickAcc -= cycleSec;
+          stepCycle(true);
+          drawUtil();
+          drawWave();
+        }
+        updatePackets(dt);
+        if (!reduceMotion) raf = requestAnimationFrame(loop);
+      }
+
+      function selectBlock(key) {
+        selected = key;
+        applyNodeStyles();
+        updateReadout();
+        drawUtil();
+        drawWave();
+      }
+
+      for (const k of ['core', 'noc', 'acc']) {
+        groups[k].addEventListener('click', () => selectBlock(k));
+        groups[k].addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectBlock(k);
+          }
+        });
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        btnSteady.classList.toggle('active', mode === 'steady');
+        btnBurst.classList.toggle('active', mode === 'burst');
+        if (mode === 'burst') burstLeft = 10;
+        applyNodeStyles();
+        if (reduceMotion) {
+          stepCycle(false);
+          drawUtil();
+          drawWave();
+        }
+      }
+
+      btnSteady.addEventListener('click', () => setMode('steady'));
+      btnBurst.addEventListener('click', () => setMode(mode === 'burst' ? 'steady' : 'burst'));
+
+      window.addEventListener('resize', () => { drawUtil(); drawWave(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; lastTs = 0; }
+        else if (!document.hidden && !reduceMotion && !raf) raf = requestAnimationFrame(loop);
+      });
+
+      seed();
+      applyNodeStyles();
+      drawUtil();
+      drawWave();
+      if (!reduceMotion) raf = requestAnimationFrame(loop);
     })();
   </script>
 </body>
