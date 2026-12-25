@@ -1,0 +1,26 @@
+# Kari Vierimaa (`kavierim`)
+
+> Principal SoC Architect at Nokia (Oulu / Kempele, Finland). Over 25 years across wireless generations (3G to 6G), SoC/ASIC and FPGA architecture, and hardware verification. Co-founder and former CTO of Sarokal Test Systems Oy (acquired by Mentor Graphics / Siemens in 2018). Building open-source SystemVerilog RTL, Rust/WASM browser lab instruments, and applied AI tooling.
+
+## Flagship Work
+- [HotWire Lab](https://hotwire-lab.github.io/) — Six zero-install Rust/WASM browser USB hardware instruments for Seeed Studio XIAO ESP32-S3 & ESP32-C6 (`Bench`, `Scope`, `Logic Analyzer`, `SDR`, `Signal Generator`, `Serial Terminal`).
+- [colibri-sv](https://kavierim.github.io/colibri-sv/) — Unofficial SystemVerilog port of CERN `colibri` (`9bbe453`): 99 Verilator TBs, Yosys ASIC smoke, 4 SymbiYosys formal proofs, Lattice ECP5 PPA, `cocotb` example.
+- [poc-sv](https://kavierim.github.io/poc-sv/) — Unofficial SystemVerilog port of VHDL/PoC `v3.1.1`: 28 Verilator TBs, Yosys ASIC smoke, 3 SymbiYosys formal proofs, Lattice ECP5 PPA, `cocotb` example.
+
+## Applied AI & Tools
+- [ai-podcast](https://kavierim.github.io/ai-podcast/) — Automated Finnish AI news podcast (Gemini + GitHub Actions, twice daily).
+- [MCP_LTM_Server](https://github.com/kavierim/MCP_LTM_Server) — Networked long-term memory server for LLMs over MCP (HTTP/SSE).
+- [Infinity_AudioBook](https://github.com/kavierim/Infinity_AudioBook) — Real-time LLM-to-TTS audiobook player (`en` / `fi`).
+- [viikkokalenteri](https://kavierim.github.io/viikkokalenteri/) — Finnish weekly calendar with ISO weeks, weather, sun, and moon phases.
+
+## Organizations & Advisory
+- [Arctic AI Association ry](https://arcai.fi)
+- [Suuret Seikkailijat ry](https://suuretseikkailijat.com)
+- Start-up Investor at Kielo Growth; Advisor & Investor at iProtoxi Oy
+
+## Profiles
+- GitHub: https://github.com/kavierim
+- LinkedIn: https://www.linkedin.com/in/kavierim/
+- Medium: https://medium.com/@kavierim
+- X: https://x.com/kavierim
+- YouTube: https://www.youtube.com/@kavierim
