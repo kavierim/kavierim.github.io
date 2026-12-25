@@ -250,6 +250,28 @@
       margin: 0;
     }
 
+    .project-body-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+    }
+
+    .project-thumb {
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+
+    .project-thumb:hover {
+      opacity: 0.86;
+    }
+
+    .project-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     .inline-links {
       margin-top: 0.4rem;
       font-family: var(--mono);
@@ -604,6 +626,14 @@
         gap: 0.3rem;
       }
 
+      .project-body-media {
+        grid-template-columns: 1fr;
+      }
+
+      .project-thumb {
+        max-width: 320px;
+      }
+
       .cols {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -745,16 +775,21 @@
               <div class="project-name"><a href="https://hotwire-lab.github.io/">HotWire Lab</a></div>
               <span class="project-meta">Rust · WASM · ESP32</span>
             </div>
-            <div class="project-body">
-              <p>Browser-based USB lab instruments for XIAO ESP32-S3 and C6. No install, built-in Web Flasher, and an offline demo mode for each tool.</p>
-              <div class="inline-links">
-                <a href="https://hotwire-lab.github.io/bench/">Bench</a><span class="sep">·</span>
-                <a href="https://hotwire-lab.github.io/scope/">Scope</a><span class="sep">·</span>
-                <a href="https://hotwire-lab.github.io/logic/">Logic</a><span class="sep">·</span>
-                <a href="https://hotwire-lab.github.io/sdr/">SDR</a><span class="sep">·</span>
-                <a href="https://hotwire-lab.github.io/siggen/">SigGen</a><span class="sep">·</span>
-                <a href="https://hotwire-lab.github.io/serial/">Serial</a>
+            <div class="project-body project-body-media">
+              <div>
+                <p>Browser-based USB lab instruments for XIAO ESP32-S3 and C6. No install, built-in Web Flasher, and an offline demo mode for each tool.</p>
+                <div class="inline-links">
+                  <a href="https://hotwire-lab.github.io/bench/">Bench</a><span class="sep">·</span>
+                  <a href="https://hotwire-lab.github.io/scope/">Scope</a><span class="sep">·</span>
+                  <a href="https://hotwire-lab.github.io/logic/">Logic</a><span class="sep">·</span>
+                  <a href="https://hotwire-lab.github.io/sdr/">SDR</a><span class="sep">·</span>
+                  <a href="https://hotwire-lab.github.io/siggen/">SigGen</a><span class="sep">·</span>
+                  <a href="https://hotwire-lab.github.io/serial/">Serial</a>
+                </div>
               </div>
+              <a class="project-thumb" href="https://hotwire-lab.github.io/sdr/" title="HotWire SDR — ink &amp; watercolor spectrum illustration">
+                <img src="assets/hotwire-sdr.png" width="840" height="560" loading="lazy" alt="Ink and watercolor illustration of the HotWire SDR spectrum analyzer and waterfall display">
+              </a>
             </div>
           </div>
 
@@ -788,16 +823,6 @@
 
           <div class="project">
             <div>
-              <div class="project-name"><a href="https://kavierim.github.io/ai-podcast/">ai-podcast</a></div>
-              <span class="project-meta">FI · Gemini · Actions</span>
-            </div>
-            <div class="project-body">
-              <p>Automated Finnish AI news podcast, generated and published twice daily via GitHub Actions.</p>
-            </div>
-          </div>
-
-          <div class="project">
-            <div>
               <div class="project-name"><a href="https://github.com/kavierim/MCP_LTM_Server">MCP_LTM_Server</a></div>
               <span class="project-meta">Python · MCP</span>
             </div>
@@ -811,8 +836,17 @@
               <div class="project-name"><a href="https://kavierim.github.io/viikkokalenteri/">Viikkokalenteri</a></div>
               <span class="project-meta">FI · Web app</span>
             </div>
-            <div class="project-body">
-              <p>A plain Finnish weekly calendar with ISO weeks, name days, holidays, local weather, sun, and moon phases.</p>
+            <div class="project-body project-body-media">
+              <div>
+                <p>A plain Finnish weekly calendar with ISO weeks, name days, holidays, local weather, sun, and moon phases.</p>
+                <div class="inline-links">
+                  <a href="https://kavierim.github.io/viikkokalenteri/">Open app</a><span class="sep">·</span>
+                  <a href="https://github.com/kavierim/viikkokalenteri">GitHub</a>
+                </div>
+              </div>
+              <a class="project-thumb" href="https://kavierim.github.io/viikkokalenteri/" title="Viikkokalenteri — ink &amp; watercolor almanac illustration">
+                <img src="assets/viikkokalenteri.png" width="840" height="560" loading="lazy" alt="Ink and watercolor illustration of the Viikkokalenteri two-week Nordic weather and moon-phase grid">
+              </a>
             </div>
           </div>
         </div>
