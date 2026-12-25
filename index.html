@@ -278,9 +278,46 @@
 
     .podcasts {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-      margin-top: 0.7rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.75rem;
+      padding: 0.95rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .podcasts:empty {
+      display: none;
+    }
+
+    .podcast-strip {
+      padding-top: 2rem;
+    }
+
+    .podcast-strip:has(#podcast-latest:empty) {
+      display: none;
+    }
+
+    .podcast-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .podcast-head-row h2 {
+      margin: 0;
+    }
+
+    .podcast-all {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(30, 75, 82, 0.28);
+    }
+
+    .podcast-all:hover {
+      border-bottom-color: var(--accent);
     }
 
     .podcast-item {
@@ -433,6 +470,10 @@
         gap: 1.5rem;
       }
 
+      .podcasts {
+        grid-template-columns: 1fr;
+      }
+
       .ledger .yr {
         width: 108px;
       }
@@ -467,6 +508,14 @@
         </div>
         <img class="portrait" src="assets/avatar.png" width="210" height="210" alt="Portrait of Kari Vierimaa">
       </div>
+
+      <section id="podcast" class="podcast-strip">
+        <div class="podcast-head-row">
+          <h2>Latest AI podcast (FI)</h2>
+          <a class="podcast-all" href="https://kavierim.github.io/ai-podcast/">All episodes</a>
+        </div>
+        <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
+      </section>
 
       <section id="projects">
         <h2>Selected projects</h2>
@@ -524,7 +573,6 @@
             </div>
             <div class="project-body">
               <p>Automated Finnish AI news podcast, generated and published twice daily via GitHub Actions.</p>
-              <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
             </div>
           </div>
 
