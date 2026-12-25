@@ -272,6 +272,26 @@
       height: auto;
     }
 
+    .project-group-media {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 0 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pg-head-1 { grid-column: 1; grid-row: 1; align-self: start; padding: 1rem 0 0; }
+    .pg-body-1 { grid-column: 2; grid-row: 1; padding: 1rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
+    .pg-head-2 { grid-column: 1; grid-row: 2; align-self: end; padding: 0 0 1rem; }
+    .pg-body-2 { grid-column: 2; grid-row: 2; padding: 1.25rem 0 1rem; }
+
+    .pg-art {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      align-self: center;
+      max-width: 166px;
+      margin: 0;
+    }
+
     .inline-links {
       margin-top: 0.4rem;
       font-family: var(--mono);
@@ -634,6 +654,24 @@
         max-width: 320px;
       }
 
+      .project-group-media {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 0;
+      }
+
+      .pg-head-1 { grid-column: 1; grid-row: 1; padding: 1rem 0 0.25rem; }
+      .pg-body-1 { grid-column: 1; grid-row: 2; padding: 0 0 1rem; border-bottom: 1px solid var(--rule); }
+      .pg-head-2 { grid-column: 1; grid-row: 3; padding: 1rem 0 0.25rem; }
+      .pg-body-2 { grid-column: 1; grid-row: 4; padding: 0 0 0.5rem; }
+
+      .pg-art {
+        grid-column: 1;
+        grid-row: 5;
+        max-width: 240px;
+        margin: 0.25rem 0 1rem;
+      }
+
       .cols {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -701,23 +739,59 @@
                 <marker id="arr-rsp" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto">
                   <path d="M 0 0.6 L 5.5 3 L 0 5.4 z" fill="#9b522c"/>
                 </marker>
+                <filter id="ink-line" x="-8%" y="-25%" width="116%" height="150%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.85" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+                <filter id="wc-soft" x="-25%" y="-45%" width="150%" height="190%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="2" seed="11" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="disp"/>
+                  <feGaussianBlur in="disp" stdDeviation="2.8"/>
+                </filter>
+                <radialGradient id="wash-teal" cx="35%" cy="40%" r="75%">
+                  <stop offset="0%" stop-color="rgba(30,75,82,0.06)"/>
+                  <stop offset="65%" stop-color="rgba(30,75,82,0.14)"/>
+                  <stop offset="100%" stop-color="rgba(30,75,82,0.19)"/>
+                </radialGradient>
+                <radialGradient id="wash-rust" cx="35%" cy="40%" r="75%">
+                  <stop offset="0%" stop-color="rgba(155,82,44,0.06)"/>
+                  <stop offset="65%" stop-color="rgba(155,82,44,0.14)"/>
+                  <stop offset="100%" stop-color="rgba(155,82,44,0.20)"/>
+                </radialGradient>
+                <radialGradient id="wash-idle" cx="40%" cy="35%" r="80%">
+                  <stop offset="0%" stop-color="rgba(250,247,240,0.92)"/>
+                  <stop offset="100%" stop-color="rgba(232,226,214,0.68)"/>
+                </radialGradient>
               </defs>
+              <!-- Soft watercolor backdrop bloom & faint drafting grid -->
+              <g filter="url(#wc-soft)" opacity="0.62" pointer-events="none">
+                <ellipse cx="120" cy="24" rx="108" ry="22" fill="rgba(30,75,82,0.085)"/>
+                <ellipse cx="305" cy="26" rx="98" ry="21" fill="rgba(155,82,44,0.075)"/>
+                <ellipse cx="210" cy="56" rx="72" ry="15" fill="rgba(30,75,82,0.065)"/>
+              </g>
+              <g stroke="rgba(23,27,30,0.07)" stroke-width="0.6" pointer-events="none">
+                <path d="M 4 17 H 416"/>
+                <path d="M 4 61 H 416"/>
+                <path d="M 53 1 V 40"/>
+                <path d="M 210 1 V 75"/>
+                <path d="M 367 1 V 40"/>
+              </g>
               <!-- Forward channel: Core -> NoC -> Accelerator -->
-              <g fill="none" stroke="rgba(30,75,82,0.58)" stroke-width="1.1" marker-end="url(#arr-req)">
+              <g filter="url(#ink-line)" fill="none" stroke="rgba(30,75,82,0.66)" stroke-width="1.15" marker-end="url(#arr-req)">
                 <path d="M 98 12 H 164"/>
                 <path d="M 254 12 H 320"/>
               </g>
               <!-- Return channel: Accelerator -> NoC -> Core -->
-              <g fill="none" stroke="rgba(155,82,44,0.58)" stroke-width="1.1" marker-end="url(#arr-rsp)">
+              <g filter="url(#ink-line)" fill="none" stroke="rgba(155,82,44,0.66)" stroke-width="1.15" marker-end="url(#arr-rsp)">
                 <path d="M 322 22 H 256"/>
                 <path d="M 166 22 H 100"/>
               </g>
               <!-- Vertical shared-memory links: NoC <-> Memory -->
-              <g fill="none" stroke-width="1.1">
-                <path d="M 196 30 V 48" stroke="rgba(30,75,82,0.58)" marker-end="url(#arr-req)"/>
-                <path d="M 224 50 V 32" stroke="rgba(155,82,44,0.58)" marker-end="url(#arr-rsp)"/>
+              <g filter="url(#ink-line)" fill="none" stroke-width="1.15">
+                <path d="M 196 30 V 48" stroke="rgba(30,75,82,0.66)" marker-end="url(#arr-req)"/>
+                <path d="M 224 50 V 32" stroke="rgba(155,82,44,0.66)" marker-end="url(#arr-rsp)"/>
               </g>
-              <!-- Channel micro-labels -->
+              <!-- Channel micro-labels (kept outside filter for crispness) -->
               <g font-family="IBM Plex Mono, monospace" font-size="6.4" text-anchor="middle" font-weight="500">
                 <text x="132" y="8" fill="#1e4b52">REQ</text>
                 <text x="288" y="8" fill="#1e4b52">REQ</text>
@@ -728,25 +802,25 @@
               </g>
               <!-- Packet layer -->
               <g id="pkt-layer"></g>
-              <!-- Clickable blocks -->
+              <!-- Clickable blocks (ink filter on rects only, crisp labels outside) -->
               <g font-family="IBM Plex Mono, monospace" font-size="9.6" text-anchor="middle" dominant-baseline="central">
                 <g id="grp-core" class="soc-node" role="button" tabindex="0" aria-label="Inspect Core timeline">
-                  <rect id="n-core" x="8" y="4" width="90" height="26" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <rect id="n-core" filter="url(#ink-line)" x="8" y="4" width="90" height="26" rx="1.5" fill="url(#wash-idle)" stroke="rgba(23,27,30,0.52)" stroke-width="1.05"/>
                   <text id="t-core" x="53" y="17" fill="#171b1e">Core</text>
                 </g>
 
                 <g id="grp-noc" class="soc-node" role="button" tabindex="0" aria-label="Inspect NoC timeline">
-                  <rect id="n-noc" x="166" y="4" width="88" height="26" rx="2" fill="rgba(30,75,82,0.08)" stroke="#1e4b52" stroke-width="1.5"/>
+                  <rect id="n-noc" filter="url(#ink-line)" x="166" y="4" width="88" height="26" rx="1.5" fill="url(#wash-teal)" stroke="#1e4b52" stroke-width="1.5"/>
                   <text id="t-noc" x="210" y="17" fill="#1e4b52" font-weight="500">NoC</text>
                 </g>
 
                 <g id="grp-acc" class="soc-node" role="button" tabindex="0" aria-label="Inspect Accelerator timeline">
-                  <rect id="n-acc" x="322" y="4" width="90" height="26" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <rect id="n-acc" filter="url(#ink-line)" x="322" y="4" width="90" height="26" rx="1.5" fill="url(#wash-idle)" stroke="rgba(23,27,30,0.52)" stroke-width="1.05"/>
                   <text id="t-acc" x="367" y="17" fill="#171b1e">Accelerator</text>
                 </g>
 
                 <g id="grp-mem" class="soc-node" role="button" tabindex="0" aria-label="Inspect Memory timeline">
-                  <rect id="n-mem" x="166" y="50" width="88" height="22" rx="2" fill="#f5f2eb" stroke="rgba(23,27,30,0.48)" stroke-width="1"/>
+                  <rect id="n-mem" filter="url(#ink-line)" x="166" y="50" width="88" height="22" rx="1.5" fill="url(#wash-idle)" stroke="rgba(23,27,30,0.52)" stroke-width="1.05"/>
                   <text id="t-mem" x="210" y="61" fill="#171b1e">Memory</text>
                 </g>
               </g>
@@ -805,26 +879,26 @@
             </div>
           </div>
 
-          <div class="project">
-            <div>
+          <div class="project-group-media">
+            <div class="pg-head-1">
               <div class="project-name"><a href="https://kavierim.github.io/colibri-sv/">colibri-sv</a></div>
               <span class="project-meta">SystemVerilog · CERN-OHL-W</span>
             </div>
-            <div class="project-body">
+            <div class="project-body pg-body-1">
               <p>Unofficial SystemVerilog port of CERN’s <code>colibri</code> VHDL library (Avalon-ST and AXI-Stream packet blocks). 99 Verilator testbenches, Yosys ASIC smoke, 4 SymbiYosys formal proofs, Lattice ECP5 PPA, and a <code>cocotb</code> example.</p>
               <div class="inline-links">
                 <a href="https://kavierim.github.io/colibri-sv/">Docs</a><span class="sep">·</span>
                 <a href="https://github.com/kavierim/colibri-sv">GitHub</a>
               </div>
             </div>
-          </div>
-
-          <div class="project">
-            <div>
+            <a class="project-thumb pg-art" href="https://kavierim.github.io/colibri-sv/" title="colibri-sv &amp; poc-sv — ink &amp; watercolor SystemVerilog RTL illustration">
+              <img src="assets/rtl-sv.png" width="840" height="560" loading="lazy" alt="Ink and watercolor illustration of a SystemVerilog RTL datapath with FIFO, multiplexer, flip-flop, and timing waveforms">
+            </a>
+            <div class="pg-head-2">
               <div class="project-name"><a href="https://kavierim.github.io/poc-sv/">poc-sv</a></div>
               <span class="project-meta">SystemVerilog · Apache-2.0</span>
             </div>
-            <div class="project-body">
+            <div class="project-body pg-body-2">
               <p>Unofficial SystemVerilog port of VHDL/PoC v3.1.1 (AXI4, AXI4-Lite, AXI4-Stream, FIFOs, synchronizers, OCRAM). 28 Verilator testbenches, Yosys smoke, 3 SymbiYosys proofs, ECP5 PPA, and a <code>cocotb</code> example.</p>
               <div class="inline-links">
                 <a href="https://kavierim.github.io/poc-sv/">Docs</a><span class="sep">·</span>
@@ -1233,11 +1307,17 @@
       function spawnHop(link, pktType) {
         const isWr = pktType === 'WR_REQ' || pktType === 'WR_ACK' || pktType === 'RSP';
         const kind = isWr ? 'wr' : 'rd';
-        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('r', isWr ? '2.4' : '2.2');
-        dot.setAttribute('fill', colors[kind]);
-        pktLayer.appendChild(dot);
-        packets.push({ link, t: 0, el: dot });
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('r', isWr ? '4.0' : '3.6');
+        halo.setAttribute('fill', colors[kind]);
+        halo.setAttribute('opacity', '0.24');
+        const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        core.setAttribute('r', isWr ? '2.2' : '2.0');
+        core.setAttribute('fill', colors[kind]);
+        g.append(halo, core);
+        pktLayer.appendChild(g);
+        packets.push({ link, t: 0, el: g });
       }
 
       function stepCycle(spawnVisual = true) {
@@ -1486,9 +1566,9 @@
         for (const k of BLOCK_KEYS) {
           const isSel = selected === k;
           const isFlash = nodeFlash[k] > 0.1;
-          nodes[k].setAttribute('fill', isSel ? (bursting ? 'rgba(155,82,44,0.09)' : 'rgba(30,75,82,0.09)') : '#f5f2eb');
-          nodes[k].setAttribute('stroke', isSel || isFlash ? accent : 'rgba(23,27,30,0.44)');
-          nodes[k].setAttribute('stroke-width', isSel ? '1.6' : (isFlash ? '1.3' : '1'));
+          nodes[k].setAttribute('fill', isSel ? (bursting ? 'url(#wash-rust)' : 'url(#wash-teal)') : 'url(#wash-idle)');
+          nodes[k].setAttribute('stroke', isSel || isFlash ? accent : 'rgba(23,27,30,0.52)');
+          nodes[k].setAttribute('stroke-width', isSel ? '1.55' : (isFlash ? '1.3' : '1.05'));
           texts[k].setAttribute('fill', isSel ? accent : '#171b1e');
           texts[k].setAttribute('font-weight', isSel ? '500' : '400');
         }
@@ -1542,8 +1622,8 @@
         const bursting = mode === 'burst' || burstLeft > 0;
         const stroke = bursting ? '#9b522c' : '#1e4b52';
 
-        uctx.strokeStyle = 'rgba(23, 27, 30, 0.09)';
-        uctx.lineWidth = 0.75;
+        uctx.strokeStyle = 'rgba(23, 27, 30, 0.08)';
+        uctx.lineWidth = 0.7;
         for (const f of [0.25, 0.5, 0.75]) {
           const y = h - 3 - f * (h - 6);
           uctx.beginPath();
@@ -1553,26 +1633,56 @@
         }
 
         const stepX = w / (hist.length - 1);
-        uctx.beginPath();
-        hist.forEach((v, i) => {
-          const x = i * stepX;
-          const y = h - 3 - v * (h - 6);
-          if (i === 0) uctx.moveTo(x, y);
-          else uctx.lineTo(x, y);
-        });
-        uctx.strokeStyle = stroke;
-        uctx.lineWidth = 1.3;
-        uctx.stroke();
+        const tracePath = (yOff = 0) => {
+          uctx.beginPath();
+          hist.forEach((v, i) => {
+            const x = i * stepX;
+            const y = h - 3 - v * (h - 6) + yOff;
+            if (i === 0) uctx.moveTo(x, y);
+            else uctx.lineTo(x, y);
+          });
+        };
 
+        // Watercolor wash under sparkline
+        tracePath(0);
         uctx.lineTo(w, h - 3);
         uctx.lineTo(0, h - 3);
         uctx.closePath();
-        uctx.fillStyle = bursting ? 'rgba(155, 82, 44, 0.09)' : 'rgba(30, 75, 82, 0.08)';
+        const wash = uctx.createLinearGradient(0, 0, 0, h);
+        if (bursting) {
+          wash.addColorStop(0, 'rgba(155, 82, 44, 0.22)');
+          wash.addColorStop(0.6, 'rgba(155, 82, 44, 0.09)');
+          wash.addColorStop(1, 'rgba(155, 82, 44, 0.01)');
+        } else {
+          wash.addColorStop(0, 'rgba(30, 75, 82, 0.21)');
+          wash.addColorStop(0.6, 'rgba(30, 75, 82, 0.08)');
+          wash.addColorStop(1, 'rgba(30, 75, 82, 0.01)');
+        }
+        uctx.fillStyle = wash;
         uctx.fill();
 
+        // Soft secondary wet-ink brush pass
+        tracePath(0.6);
+        uctx.strokeStyle = bursting ? 'rgba(155, 82, 44, 0.16)' : 'rgba(30, 75, 82, 0.16)';
+        uctx.lineWidth = 3.2;
+        uctx.lineJoin = 'round';
+        uctx.lineCap = 'round';
+        uctx.stroke();
+
+        // Crisp charcoal-tinted ink line
+        tracePath(0);
+        uctx.strokeStyle = stroke;
+        uctx.lineWidth = 1.25;
+        uctx.stroke();
+
+        // Soft ink-drop endpoint
         const lastY = h - 3 - hist[hist.length - 1] * (h - 6);
         uctx.beginPath();
-        uctx.arc(w - 2, lastY, 2, 0, Math.PI * 2);
+        uctx.arc(w - 2, lastY, 4.2, 0, Math.PI * 2);
+        uctx.fillStyle = bursting ? 'rgba(155, 82, 44, 0.22)' : 'rgba(30, 75, 82, 0.22)';
+        uctx.fill();
+        uctx.beginPath();
+        uctx.arc(w - 2, lastY, 2.0, 0, Math.PI * 2);
         uctx.fillStyle = stroke;
         uctx.fill();
       }
@@ -1638,19 +1748,44 @@
 
         for (const r of rows) {
           if (r.kind === 'bit') {
+            const yHi = r.y, yLo = r.y + r.rh;
+            const isRust = r.color === '#9b522c';
+            // Soft watercolor wash under every HIGH pulse (echoing rtl-sv.png waveforms)
+            for (let i = 0; i < r.arr.length; i++) {
+              if (!r.arr[i]) continue;
+              const x = labelW + i * cw;
+              const pGrad = wctx.createLinearGradient(0, yHi, 0, yLo);
+              if (isRust) {
+                pGrad.addColorStop(0, 'rgba(155, 82, 44, 0.24)');
+                pGrad.addColorStop(1, 'rgba(155, 82, 44, 0.04)');
+              } else {
+                pGrad.addColorStop(0, 'rgba(30, 75, 82, 0.24)');
+                pGrad.addColorStop(1, 'rgba(30, 75, 82, 0.04)');
+              }
+              wctx.fillStyle = pGrad;
+              wctx.fillRect(x, yHi, cw, r.rh);
+            }
+            const traceBit = () => {
+              wctx.beginPath();
+              let prev = r.arr[0] ? yHi : yLo;
+              wctx.moveTo(labelW, prev);
+              for (let i = 0; i < r.arr.length; i++) {
+                const x = labelW + i * cw;
+                const y = r.arr[i] ? yHi : yLo;
+                if (i > 0 && y !== prev) wctx.lineTo(x, y);
+                wctx.lineTo(x + cw, y);
+                prev = y;
+              }
+            };
+            // Subtle wet-ink under-stroke + crisp ink line
+            traceBit();
+            wctx.strokeStyle = isRust ? 'rgba(155, 82, 44, 0.16)' : 'rgba(30, 75, 82, 0.16)';
+            wctx.lineWidth = 2.6;
+            wctx.lineJoin = 'round';
+            wctx.stroke();
+            traceBit();
             wctx.strokeStyle = r.color;
             wctx.lineWidth = 1.2;
-            wctx.beginPath();
-            const yHi = r.y, yLo = r.y + r.rh;
-            let prev = r.arr[0] ? yHi : yLo;
-            wctx.moveTo(labelW, prev);
-            for (let i = 0; i < r.arr.length; i++) {
-              const x = labelW + i * cw;
-              const y = r.arr[i] ? yHi : yLo;
-              if (i > 0 && y !== prev) wctx.lineTo(x, y);
-              wctx.lineTo(x + cw, y);
-              prev = y;
-            }
             wctx.stroke();
           } else if (r.kind === 'cap') {
             const ry = r.y, rh = r.rh;
@@ -1661,7 +1796,7 @@
               const lbl = r.arr[i];
               const x = labelW + i * cw;
               if (!lbl || lbl === 'IDLE') {
-                wctx.strokeStyle = 'rgba(23, 27, 30, 0.22)';
+                wctx.strokeStyle = 'rgba(23, 27, 30, 0.24)';
                 wctx.lineWidth = 1;
                 wctx.beginPath();
                 wctx.moveTo(x, ry + rh / 2);
@@ -1678,10 +1813,21 @@
               wctx.lineTo(x + slant, ry + rh);
               wctx.lineTo(x, ry + rh / 2);
               wctx.closePath();
-              wctx.fillStyle = isWarm ? 'rgba(155, 82, 44, 0.12)' : 'rgba(30, 75, 82, 0.09)';
+              // Two-tone pooling watercolor gradient inside each packet diamond
+              const cGrad = wctx.createLinearGradient(x, ry, x, ry + rh);
+              if (isWarm) {
+                cGrad.addColorStop(0, 'rgba(155, 82, 44, 0.08)');
+                cGrad.addColorStop(0.7, 'rgba(155, 82, 44, 0.18)');
+                cGrad.addColorStop(1, 'rgba(155, 82, 44, 0.28)');
+              } else {
+                cGrad.addColorStop(0, 'rgba(30, 75, 82, 0.07)');
+                cGrad.addColorStop(0.7, 'rgba(30, 75, 82, 0.16)');
+                cGrad.addColorStop(1, 'rgba(30, 75, 82, 0.25)');
+              }
+              wctx.fillStyle = cGrad;
               wctx.fill();
-              wctx.strokeStyle = isWarm ? '#9b522c' : '#1e4b52';
-              wctx.lineWidth = 1;
+              wctx.strokeStyle = isWarm ? '#8b4927' : '#1b4248';
+              wctx.lineWidth = 0.95;
               wctx.stroke();
               if (cw >= 28) {
                 wctx.fillStyle = '#171b1e';
@@ -1695,9 +1841,21 @@
               const x = labelW + i * cw + 2;
               const bw = Math.max(2, cw - 4);
               const bh = Math.max(1.5, val * r.rh);
+              const by = r.y + r.rh - bh;
               const warm = r.warn ? (r.warn[i] || val > 0.68) : (r.color && r.color.includes('155'));
-              wctx.fillStyle = warm ? 'rgba(155, 82, 44, 0.45)' : 'rgba(30, 75, 82, 0.42)';
-              wctx.fillRect(x, r.y + r.rh - bh, bw, bh);
+              const bGrad = wctx.createLinearGradient(0, by, 0, r.y + r.rh);
+              if (warm) {
+                bGrad.addColorStop(0, 'rgba(155, 82, 44, 0.52)');
+                bGrad.addColorStop(1, 'rgba(155, 82, 44, 0.22)');
+              } else {
+                bGrad.addColorStop(0, 'rgba(30, 75, 82, 0.50)');
+                bGrad.addColorStop(1, 'rgba(30, 75, 82, 0.20)');
+              }
+              wctx.fillStyle = bGrad;
+              wctx.fillRect(x, by, bw, bh);
+              // Subtle pooling meniscus ink cap along top edge
+              wctx.fillStyle = warm ? 'rgba(155, 82, 44, 0.68)' : 'rgba(30, 75, 82, 0.64)';
+              wctx.fillRect(x, by, bw, Math.min(1.2, bh));
             }
           }
         }
@@ -1718,8 +1876,7 @@
           else if (p.link === 'noc_to_core') { x = 166 - p.t * 66; y = 22; }
           else if (p.link === 'noc_to_mem') { x = 196; y = 30 + p.t * 18; }
           else if (p.link === 'mem_to_noc') { x = 224; y = 48 - p.t * 18; }
-          p.el.setAttribute('cx', x.toFixed(1));
-          p.el.setAttribute('cy', y.toFixed(1));
+          p.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
           next.push(p);
         }
         packets = next;
