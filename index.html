@@ -332,7 +332,7 @@
     }
 
     .podcast-art:hover {
-      opacity: 0.86;
+      opacity: 1;
     }
 
     .podcast-art img {
@@ -904,7 +904,7 @@
         </div>
         <div class="podcast-row">
           <a class="podcast-art" href="https://kavierim.github.io/ai-podcast/" title="AI-podcast (FI) — Nordic ink &amp; watercolor host illustration">
-            <img src="assets/podcast-host.png" width="540" height="360" loading="lazy" alt="Nordic ink and watercolor illustration of the Finnish AI podcast host at a microphone">
+            <img src="assets/podcast-host-poster.png" data-static="assets/podcast-host-poster.png" data-anim="assets/podcast-host-anim.webp" width="640" height="360" loading="lazy" alt="Nordic ink and watercolor illustration of the Finnish AI podcast host at a microphone">
           </a>
           <div id="podcast-latest" class="podcasts" aria-live="polite"></div>
         </div>
@@ -1279,6 +1279,47 @@
           render(data);
         })
         .catch(() => {});
+    })();
+
+    // Play animated podcast host illustration in a loop while hovered/focused.
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const link = document.querySelector('.podcast-art');
+      const img = link?.querySelector('img[data-anim]');
+      if (!link || !img) return;
+      const staticSrc = img.dataset.static || img.src;
+      const animSrc = img.dataset.anim;
+      let active = false;
+      let loaded = false;
+      let preloading = false;
+
+      const start = () => {
+        active = true;
+        if (loaded) {
+          img.src = animSrc;
+          return;
+        }
+        if (preloading) return;
+        preloading = true;
+        const loader = new Image();
+        loader.onload = () => {
+          loaded = true;
+          preloading = false;
+          if (active) img.src = animSrc;
+        };
+        loader.onerror = () => { preloading = false; };
+        loader.src = animSrc;
+      };
+
+      const stop = () => {
+        active = false;
+        img.src = staticSrc;
+      };
+
+      link.addEventListener('pointerenter', start);
+      link.addEventListener('pointerleave', stop);
+      link.addEventListener('focus', start);
+      link.addEventListener('blur', stop);
     })();
 
     // FIG. 01 — Interactive SoC (Core / NoC / Accelerator) with switchable system-level timeline.
