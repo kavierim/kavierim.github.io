@@ -893,7 +893,7 @@
           Click <strong>Core</strong>, <strong>NoC</strong>, <strong>Accelerator</strong>, or <strong>Memory</strong> to switch the system-level view; toggle <strong>Burst</strong> to raise load.
         </p>
         <p class="fig-caption" style="margin-top: 0.35rem;">
-          <strong>2027 focus:</strong> exploring <em>SysML v2</em> system models paired with AI agents for SoC architecture and verification.
+          <strong>2027 focus:</strong> starting the Engineer 5.0 M.Eng. (YAMK) program — focusing on change leadership and <em>SysML v2</em> system modeling alongside Agentic AI engineering.
         </p>
       </section>
 
@@ -1281,7 +1281,7 @@
         .catch(() => {});
     })();
 
-    // Play animated podcast host illustration in a loop while hovered/focused.
+    // Play animated podcast host illustration in a loop while hovered/focused or while any podcast player is playing.
     (() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const link = document.querySelector('.podcast-art');
@@ -1289,14 +1289,22 @@
       if (!link || !img) return;
       const staticSrc = img.dataset.static || img.src;
       const animSrc = img.dataset.anim;
-      let active = false;
+      let hovering = false;
+      let focused = false;
       let loaded = false;
       let preloading = false;
 
-      const start = () => {
-        active = true;
+      const isAnyPlaying = () => Array.from(document.querySelectorAll('#podcast audio'))
+        .some(a => !a.paused && !a.ended);
+
+      const sync = () => {
+        const shouldPlay = hovering || focused || isAnyPlaying();
+        if (!shouldPlay) {
+          img.src = staticSrc;
+          return;
+        }
         if (loaded) {
-          img.src = animSrc;
+          if (img.getAttribute('src') !== animSrc) img.src = animSrc;
           return;
         }
         if (preloading) return;
@@ -1305,21 +1313,31 @@
         loader.onload = () => {
           loaded = true;
           preloading = false;
-          if (active) img.src = animSrc;
+          if (hovering || focused || isAnyPlaying()) img.src = animSrc;
         };
         loader.onerror = () => { preloading = false; };
         loader.src = animSrc;
       };
 
-      const stop = () => {
-        active = false;
-        img.src = staticSrc;
-      };
+      link.addEventListener('pointerenter', () => { hovering = true; sync(); });
+      link.addEventListener('pointerleave', () => { hovering = false; sync(); });
+      link.addEventListener('focus', () => { focused = true; sync(); });
+      link.addEventListener('blur', () => { focused = false; sync(); });
 
-      link.addEventListener('pointerenter', start);
-      link.addEventListener('pointerleave', stop);
-      link.addEventListener('focus', start);
-      link.addEventListener('blur', stop);
+      document.addEventListener('play', (e) => {
+        const target = e.target;
+        if (!target || target.tagName !== 'AUDIO') return;
+        document.querySelectorAll('#podcast audio').forEach(other => {
+          if (other !== target && !other.paused) other.pause();
+        });
+        sync();
+      }, true);
+      document.addEventListener('pause', (e) => {
+        if (e.target && e.target.tagName === 'AUDIO') sync();
+      }, true);
+      document.addEventListener('ended', (e) => {
+        if (e.target && e.target.tagName === 'AUDIO') sync();
+      }, true);
     })();
 
     // FIG. 01 — Interactive SoC (Core / NoC / Accelerator) with switchable system-level timeline.
